@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCA ECC Crosswalk — ECC-2:2024 → NIST · CIS · ISO · PCI</title>
+<meta name="description" content="Interactive crosswalk mapping Saudi NCA Essential Cybersecurity Controls (ECC-2:2024) to NIST CSF 2.0, NIST SP 800-53 Rev.5, CIS Controls v8.1, ISO/IEC 27001:2022 and PCI DSS v4.0.1">
+<meta name="author" content="Ali AlEnezi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230A100C'/><path d='M50 18 82 50 50 82 18 50Z' fill='none' stroke='%2335C878' stroke-width='7'/><circle cx='50' cy='50' r='9' fill='%23CBA55A'/></svg>">
+<style>
+:root{
+  --bg:#0A100C; --panel:#0F1712; --panel2:#131E17; --panel3:#182620;
+  --line:rgba(126,166,140,.15); --line2:rgba(126,166,140,.28);
+  --text:#E9F0EA; --muted:#8AA394; --faint:#5E7566;
+  --saudi:#35C878; --saudi-deep:#1C6B45; --saudi-glow:rgba(53,200,120,.14);
+  --gold:#CBA55A;
+  --csf:#5CA8FF; --sp:#A99BFF; --cis:#F2A93B; --iso:#38D6C0; --pci:#F077B0;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --ar:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif;
+  --r:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+/* subtle najdi diamond field behind the header */
+.hero{
+  position:relative;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 340px at 18% -10%, var(--saudi-glow), transparent 60%),
+    var(--bg);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.05;pointer-events:none;
+  background-image:
+    linear-gradient(45deg, var(--saudi) 1px, transparent 1px),
+    linear-gradient(-45deg, var(--saudi) 1px, transparent 1px);
+  background-size:34px 34px;
+  mask-image:linear-gradient(to bottom, black, transparent 85%);
+  -webkit-mask-image:linear-gradient(to bottom, black, transparent 85%);
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero .wrap{position:relative;padding-top:44px;padding-bottom:26px}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--saudi);
+}
+.eyebrow .dot{width:7px;height:7px;background:var(--saudi);transform:rotate(45deg);display:inline-block}
+h1{font-size:clamp(28px,4.4vw,44px);font-weight:700;letter-spacing:-.02em;margin-top:14px;line-height:1.08}
+h1 .thin{color:var(--muted);font-weight:400}
+.ar-title{font-family:var(--ar);color:var(--gold);font-size:clamp(15px,2vw,19px);margin-top:8px;direction:rtl;text-align:left}
+.lede{max-width:720px;color:var(--muted);margin-top:14px;font-size:15.5px}
+.lede b{color:var(--text);font-weight:600}
+.statbar{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.stat{flex:1 1 130px;padding:14px 18px;border-inline-end:1px solid var(--line)}
+.stat:last-child{border-inline-end:none}
+.stat .n{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--saudi)}
+.stat:nth-child(4) .n{color:var(--gold)}
+.stat .l{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+/* toolbar */
+.toolbar{
+  position:sticky;top:0;z-index:40;background:rgba(10,16,12,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.toolbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
+.search{
+  flex:1 1 260px;display:flex;align-items:center;gap:9px;background:var(--panel2);
+  border:1px solid var(--line2);border-radius:var(--r);padding:9px 13px;
+}
+.search:focus-within{border-color:var(--saudi);box-shadow:0 0 0 3px var(--saudi-glow)}
+.search svg{flex:none;stroke:var(--muted)}
+.search input{
+  flex:1;background:none;border:none;outline:none;color:var(--text);
+  font-family:var(--mono);font-size:13.5px;
+}
+.search input::placeholder{color:var(--faint)}
+.fw-toggles{display:flex;flex-wrap:wrap;gap:7px}
+.fw-toggle{
+  font-family:var(--mono);font-size:12px;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--muted);
+  cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .15s;
+}
+.fw-toggle .sw{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.fw-toggle.on{color:var(--text);border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,var(--panel))}
+.fw-toggle:not(.on){opacity:.45}
+.fw-toggle:focus-visible,.btn:focus-visible,.sub-head:focus-visible{outline:2px solid var(--saudi);outline-offset:2px}
+.btn{
+  font-family:var(--mono);font-size:12px;padding:8px 13px;border-radius:var(--r);
+  border:1px solid var(--line2);background:var(--panel);color:var(--muted);cursor:pointer;transition:all .15s;
+}
+.btn:hover{color:var(--text);border-color:var(--saudi-deep)}
+.btn.primary{color:#06130B;background:var(--saudi);border-color:var(--saudi);font-weight:600}
+.btn.primary:hover{filter:brightness(1.1)}
+/* domain sections */
+main{padding:34px 0 60px}
+.domain{margin-bottom:38px}
+.dom-head{display:flex;align-items:baseline;gap:16px;padding:0 2px 12px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.dom-num{
+  font-family:var(--mono);font-size:13px;color:var(--saudi);border:1px solid var(--saudi-deep);
+  padding:3px 10px;border-radius:6px;background:var(--saudi-glow);
+}
+.dom-head h2{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.dom-head .ar{font-family:var(--ar);color:var(--gold);font-size:15px;direction:rtl}
+.dom-head .count{margin-inline-start:auto;font-family:var(--mono);font-size:12px;color:var(--faint)}
+/* subdomain rows */
+.sub{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin-top:12px;overflow:hidden;transition:border-color .15s}
+.sub:hover{border-color:var(--line2)}
+.sub.open{border-color:var(--saudi-deep)}
+.sub.hidden{display:none}
+.sub-head{
+  width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;background:none;border:none;
+  color:inherit;font:inherit;text-align:left;cursor:pointer;
+}
+.sub-id{
+  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--saudi);
+  background:var(--saudi-glow);border:1px solid var(--saudi-deep);
+  padding:4px 9px;border-radius:6px;flex:none;min-width:52px;text-align:center;
+}
+.sub-names{flex:1;min-width:0}
+.sub-names .en{font-weight:600;font-size:15px}
+.sub-names .ar{font-family:var(--ar);color:var(--muted);font-size:13px;direction:rtl;text-align:left;margin-top:1px}
+.sub-mini{display:flex;gap:6px;flex:none}
+.mini{
+  font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:5px;
+  color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);
+  border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
+}
+.mini.zero{opacity:.28}
+.chev{flex:none;stroke:var(--faint);transition:transform .2s}
+.sub.open .chev{transform:rotate(180deg);stroke:var(--saudi)}
+.sub-body{display:none;border-top:1px solid var(--line);background:var(--panel2)}
+.sub.open .sub-body{display:block}
+.sub-body-inner{padding:16px 16px 18px;position:relative}
+.sub-body-inner::before{ /* crosswalk rail */
+  content:"";position:absolute;left:16px;top:20px;bottom:20px;width:2px;
+  background:linear-gradient(var(--saudi),var(--saudi-deep));border-radius:2px;opacity:.7;
+}
+.rail-pad{padding-left:26px}
+.summary{color:var(--muted);font-size:14px;max-width:860px;margin-bottom:16px}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.fw-col{border:1px solid color-mix(in srgb,var(--c) 25%,transparent);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.fw-col.off{display:none}
+.fw-col h4{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;font-weight:600;color:var(--c);
+  padding:8px 12px;background:color-mix(in srgb,var(--c) 9%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--c) 20%,transparent);
+  display:flex;align-items:center;gap:7px;
+}
+.fw-col h4 .sw{width:7px;height:7px;border-radius:2px;background:var(--c);flex:none}
+.refs{display:flex;flex-wrap:wrap;gap:6px;padding:11px 12px}
+.ref{
+  font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:5px;
+  background:var(--panel3);border:1px solid var(--line2);color:var(--text);white-space:nowrap;
+}
+.ref mark{background:var(--gold);color:#111;border-radius:2px;padding:0 1px}
+.none{font-family:var(--mono);font-size:12px;color:var(--faint);padding:11px 12px}
+.no-results{display:none;text-align:center;color:var(--faint);font-family:var(--mono);font-size:13px;padding:60px 0}
+.no-results.show{display:block}
+/* footer */
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--faint);font-size:13px}
+footer .wrap{display:grid;gap:16px}
+footer a{color:var(--saudi);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.disclaimer{border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:8px;background:var(--panel);padding:12px 16px;color:var(--muted)}
+.credit{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.credit b{color:var(--text)}
+@media (max-width:760px){
+  .sub-mini{display:none}
+  .stat{flex:1 1 44%;border-bottom:1px solid var(--line)}
+  .sub-names .en{font-size:14px}
+}
+@media print{
+  .toolbar,.chev{display:none}
+  .sub-body{display:block}
+  body{background:#fff;color:#111}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>SiteQ8 · Open Compliance Tooling · GCC</div>
+    <h1>NCA ECC Crosswalk <span class="thin">/ ECC-2:2024</span></h1>
+    <div class="ar-title">مصفوفة مواءمة الضوابط الأساسية للأمن السيبراني — الهيئة الوطنية للأمن السيبراني</div>
+    <p class="lede">Every subdomain of the Saudi <b>National Cybersecurity Authority</b> Essential Cybersecurity Controls (ECC-2:2024), mapped to <b>NIST CSF 2.0</b>, <b>NIST SP 800-53 Rev.5</b>, <b>CIS Controls v8.1</b>, <b>ISO/IEC 27001:2022</b> and <b>PCI DSS v4.0.1</b> — built for gap analysis, audit planning and multi-framework evidence reuse.</p>
+    <div class="statbar">
+      <div class="stat"><div class="n">4</div><div class="l">Main Domains</div></div>
+      <div class="stat"><div class="n">28</div><div class="l">Subdomains</div></div>
+      <div class="stat"><div class="n">108</div><div class="l">Main Controls</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">Mapped Frameworks</div></div>
+      <div class="stat"><div class="n" id="refCount">—</div><div class="l">Mapped References</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <label class="search" for="q">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search — try “MFA”, “2-8”, “AC-19”, “A.8.24”, “التشفير” …" autocomplete="off">
+    </label>
+    <div class="fw-toggles" id="fwToggles" role="group" aria-label="Framework columns"></div>
+    <button class="btn" id="expandAll">Expand all</button>
+    <button class="btn" id="csvBtn">CSV</button>
+    <button class="btn primary" id="jsonBtn">JSON</button>
+  </div>
+</div>
+
+<main>
+  <div class="wrap" id="app"></div>
+  <div class="wrap"><div class="no-results" id="noResults">// no subdomains match this query</div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer" id="disclaimer"></div>
+    <div class="credit">
+      <span>Built by <b>Ali AlEnezi</b> · <a href="https://3li.info" rel="noopener">3li.info</a> · <a href="https://github.com/SiteQ8" rel="noopener">github.com/SiteQ8</a></span>
+      <span>Baseline: <a href="https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/" rel="noopener">nca.gov.sa — ECC-2:2024</a></span>
+      <span>MIT License</span>
+    </div>
+  </div>
+</footer>
+
+<script id="ecc-data" type="application/json">{
+  "meta": {
+    "title": "NCA ECC Crosswalk",
+    "baseline": "Saudi NCA Essential Cybersecurity Controls (ECC-2:2024)",
+    "baseline_source": "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+    "version": "1.0.0",
+    "author": "Ali AlEnezi",
+    "license": "MIT",
+    "disclaimer": "Reference mapping at the ECC subdomain level, prepared for gap-analysis and audit-planning purposes. This is an independent community resource and is not an official publication of the NCA, NIST, CIS, ISO/IEC, or PCI SSC. Always validate against the authoritative texts.",
+    "frameworks": {
+      "csf": { "name": "NIST CSF 2.0", "org": "NIST", "url": "https://www.nist.gov/cyberframework" },
+      "sp80053": { "name": "NIST SP 800-53 Rev.5", "org": "NIST", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final" },
+      "cis": { "name": "CIS Controls v8.1", "org": "Center for Internet Security", "url": "https://www.cisecurity.org/controls/v8-1" },
+      "iso": { "name": "ISO/IEC 27001:2022", "org": "ISO/IEC", "url": "https://www.iso.org/standard/27001" },
+      "pci": { "name": "PCI DSS v4.0.1", "org": "PCI SSC", "url": "https://www.pcisecuritystandards.org/" }
+    },
+    "structure": { "domains": 4, "subdomains": 28, "main_controls": 108, "subcontrols": 92 }
+  },
+  "domains": [
+    {
+      "id": "1",
+      "name_en": "Cybersecurity Governance",
+      "name_ar": "حوكمة الأمن السيبراني",
+      "subdomains": [
+        {
+          "id": "1-1",
+          "name_en": "Cybersecurity Strategy",
+          "name_ar": "استراتيجية الأمن السيبراني",
+          "summary": "A documented, approved cybersecurity strategy aligned with the entity's strategic objectives, supported by an execution roadmap.",
+          "map": {
+            "csf": ["GV.OC", "GV.RM-01", "GV.RM-04"],
+            "sp80053": ["PM-1", "PM-9", "PM-11"],
+            "cis": [],
+            "iso": ["Clause 5.1", "Clause 5.2", "A.5.1"],
+            "pci": ["12.1.1", "12.1.2"]
+          }
+        },
+        {
+          "id": "1-2",
+          "name_en": "Cybersecurity Management",
+          "name_ar": "إدارة الأمن السيبراني",
+          "summary": "An independent cybersecurity function, a supervisory committee, and appointment of a qualified head of cybersecurity (CISO).",
+          "map": {
+            "csf": ["GV.RR-01", "GV.RR-02", "GV.OV"],
+            "sp80053": ["PM-2", "PM-6", "PM-29"],
+            "cis": [],
+            "iso": ["Clause 5.3", "A.5.2", "A.5.4"],
+            "pci": ["12.1.3", "12.1.4", "12.4"]
+          }
+        },
+        {
+          "id": "1-3",
+          "name_en": "Cybersecurity Policies and Procedures",
+          "name_ar": "سياسات وإجراءات الأمن السيبراني",
+          "summary": "Documented, approved, communicated and periodically reviewed cybersecurity policies, standards and procedures.",
+          "map": {
+            "csf": ["GV.PO-01", "GV.PO-02"],
+            "sp80053": ["PL-1", "PM-1", "All XX-1 controls"],
+            "cis": ["Policy/process Safeguards (x.1)"],
+            "iso": ["A.5.1", "Clause 7.5"],
+            "pci": ["12.1"]
+          }
+        },
+        {
+          "id": "1-4",
+          "name_en": "Cybersecurity Roles and Responsibilities",
+          "name_ar": "أدوار ومسؤوليات الأمن السيبراني",
+          "summary": "Defined, documented and approved cybersecurity roles, responsibilities and RACI across the entity.",
+          "map": {
+            "csf": ["GV.RR-02", "GV.RR-04"],
+            "sp80053": ["PM-2", "PS-9", "PL-4"],
+            "cis": [],
+            "iso": ["A.5.2", "A.5.3", "A.6.2"],
+            "pci": ["12.1.3"]
+          }
+        },
+        {
+          "id": "1-5",
+          "name_en": "Cybersecurity Risk Management",
+          "name_ar": "إدارة مخاطر الأمن السيبراني",
+          "summary": "A documented risk management methodology with periodic assessments across systems, projects, third parties and change.",
+          "map": {
+            "csf": ["GV.RM", "ID.RA-04", "ID.RA-05", "ID.RA-06"],
+            "sp80053": ["RA-1", "RA-2", "RA-3", "RA-7", "PM-9"],
+            "cis": [],
+            "iso": ["Clause 6.1.2", "Clause 6.1.3", "Clause 8.2", "Clause 8.3"],
+            "pci": ["12.3.1", "12.3.2"]
+          }
+        },
+        {
+          "id": "1-6",
+          "name_en": "Cybersecurity in IT Project Management",
+          "name_ar": "الأمن السيبراني ضمن إدارة المشاريع المعلوماتية والتقنية",
+          "summary": "Security requirements embedded in project management and the software/system development lifecycle, including secure coding and pre-release testing.",
+          "map": {
+            "csf": ["PR.PS-06", "ID.RA-09"],
+            "sp80053": ["SA-3", "SA-4", "SA-8", "SA-11", "PL-2"],
+            "cis": ["16.1", "16.2", "16.12"],
+            "iso": ["A.5.8", "A.8.25", "A.8.27", "A.8.29"],
+            "pci": ["6.1", "6.2", "6.5"]
+          }
+        },
+        {
+          "id": "1-7",
+          "name_en": "Compliance with Cybersecurity Standards, Laws and Regulations",
+          "name_ar": "الالتزام بتشريعات وتنظيمات ومعايير الأمن السيبراني",
+          "summary": "Compliance with national cybersecurity legislation, NCA mandates and applicable international obligations.",
+          "map": {
+            "csf": ["GV.OC-03"],
+            "sp80053": ["PM-8", "CA-1", "CA-2"],
+            "cis": [],
+            "iso": ["A.5.31", "A.5.32", "A.5.33", "A.5.36"],
+            "pci": ["12.4.1"]
+          }
+        },
+        {
+          "id": "1-8",
+          "name_en": "Periodical Cybersecurity Review and Audit",
+          "name_ar": "المراجعة والتدقيق الدوري للأمن السيبراني",
+          "summary": "Periodic reviews by the cybersecurity function and independent audits of control implementation, reported to governance bodies.",
+          "map": {
+            "csf": ["GV.OV-01", "GV.OV-02", "ID.IM-01", "ID.IM-02"],
+            "sp80053": ["CA-2", "CA-5", "CA-7", "AU-6"],
+            "cis": [],
+            "iso": ["Clause 9.1", "Clause 9.2", "Clause 9.3", "A.5.35"],
+            "pci": ["12.4.2", "12.11"]
+          }
+        },
+        {
+          "id": "1-9",
+          "name_en": "Cybersecurity in Human Resources",
+          "name_ar": "الأمن السيبراني المتعلق بالموارد البشرية",
+          "summary": "Security requirements before, during and after employment: screening, NDAs, and secure termination/role-change handling.",
+          "map": {
+            "csf": ["GV.RR-04", "PR.AA-01"],
+            "sp80053": ["PS-1", "PS-2", "PS-3", "PS-4", "PS-5", "PS-6", "PS-7", "PS-8"],
+            "cis": ["6.1", "6.2"],
+            "iso": ["A.6.1", "A.6.2", "A.6.4", "A.6.5", "A.6.6"],
+            "pci": ["12.7"]
+          }
+        },
+        {
+          "id": "1-10",
+          "name_en": "Cybersecurity Awareness and Training Program",
+          "name_ar": "برنامج التوعية والتدريب بالأمن السيبراني",
+          "summary": "An approved awareness program covering current threats (phishing, safe browsing, social engineering) plus specialized training for technical staff.",
+          "map": {
+            "csf": ["PR.AT-01", "PR.AT-02"],
+            "sp80053": ["AT-1", "AT-2", "AT-3", "AT-4"],
+            "cis": ["14.1", "14.2", "14.3", "14.9"],
+            "iso": ["A.6.3", "Clause 7.2", "Clause 7.3"],
+            "pci": ["12.6"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name_en": "Cybersecurity Defense",
+      "name_ar": "تعزيز الأمن السيبراني",
+      "subdomains": [
+        {
+          "id": "2-1",
+          "name_en": "Asset Management",
+          "name_ar": "إدارة الأصول",
+          "summary": "Accurate, up-to-date inventory and classification of information and technology assets throughout their lifecycle, with acceptable-use policies.",
+          "map": {
+            "csf": ["ID.AM-01", "ID.AM-02", "ID.AM-05", "ID.AM-08"],
+            "sp80053": ["CM-8", "PM-5", "PL-4"],
+            "cis": ["1.1", "1.2", "2.1", "2.2"],
+            "iso": ["A.5.9", "A.5.10", "A.5.11", "A.5.12"],
+            "pci": ["9.5.1", "12.5.1"]
+          }
+        },
+        {
+          "id": "2-2",
+          "name_en": "Identity and Access Management",
+          "name_ar": "إدارة هويات الدخول والصلاحيات",
+          "summary": "Single-user identities, MFA, least privilege, need-to-know, privileged access management and periodic access reviews.",
+          "map": {
+            "csf": ["PR.AA-01", "PR.AA-03", "PR.AA-05"],
+            "sp80053": ["AC-2", "AC-3", "AC-5", "AC-6", "IA-2", "IA-4", "IA-5"],
+            "cis": ["5.1", "5.2", "5.4", "6.3", "6.5", "6.8"],
+            "iso": ["A.5.15", "A.5.16", "A.5.17", "A.5.18", "A.8.2", "A.8.3", "A.8.5"],
+            "pci": ["7.1", "7.2", "8.2", "8.3", "8.4"]
+          }
+        },
+        {
+          "id": "2-3",
+          "name_en": "Information System and Information Processing Facilities Protection",
+          "name_ar": "حماية الأنظمة وأجهزة معالجة المعلومات",
+          "summary": "Hardening against secure baselines, advanced endpoint/malware protection, patch discipline and centrally-managed workstation/server security.",
+          "map": {
+            "csf": ["PR.PS-01", "PR.PS-02", "PR.PS-05", "DE.CM-09"],
+            "sp80053": ["CM-2", "CM-6", "CM-7", "SI-3", "SI-7", "SI-16"],
+            "cis": ["4.1", "4.2", "10.1", "10.2", "10.5"],
+            "iso": ["A.8.1", "A.8.7", "A.8.9", "A.8.19"],
+            "pci": ["2.2", "5.2", "5.3"]
+          }
+        },
+        {
+          "id": "2-4",
+          "name_en": "Email Protection",
+          "name_ar": "حماية البريد الإلكتروني",
+          "summary": "Anti-phishing/anti-spoofing (SPF, DKIM, DMARC), attachment sandboxing, spam filtering and MFA for webmail access.",
+          "map": {
+            "csf": ["PR.PS-05", "DE.CM-01"],
+            "sp80053": ["SI-8", "SC-7", "SC-44"],
+            "cis": ["9.1", "9.2", "9.5", "9.6", "9.7"],
+            "iso": ["A.5.14", "A.8.7"],
+            "pci": ["5.4"]
+          }
+        },
+        {
+          "id": "2-5",
+          "name_en": "Networks Security Management",
+          "name_ar": "إدارة أمن الشبكات",
+          "summary": "Segmentation and segregation (prod vs. dev/test), firewalling, IPS, DNS security, APT-aware browsing protection and wireless security.",
+          "map": {
+            "csf": ["PR.IR-01", "PR.DS-02", "DE.CM-01"],
+            "sp80053": ["SC-7", "SC-8", "SC-20", "SC-23", "AC-4", "AC-18"],
+            "cis": ["12.2", "12.3", "12.6", "13.3", "13.4", "13.9"],
+            "iso": ["A.8.20", "A.8.21", "A.8.22"],
+            "pci": ["1.2", "1.3", "1.4"]
+          }
+        },
+        {
+          "id": "2-6",
+          "name_en": "Mobile Devices Security",
+          "name_ar": "أمن الأجهزة المحمولة",
+          "summary": "Protection of mobile devices and BYOD: MDM enrollment, data segregation, encryption, remote wipe and secure disposal of entity data.",
+          "map": {
+            "csf": ["PR.PS-01", "PR.DS-01"],
+            "sp80053": ["AC-19", "AC-20", "MP-5", "SC-28"],
+            "cis": ["4.11", "4.12", "3.6", "3.9"],
+            "iso": ["A.6.7", "A.7.9", "A.8.1"],
+            "pci": ["1.5.1"]
+          }
+        },
+        {
+          "id": "2-7",
+          "name_en": "Data and Information Protection",
+          "name_ar": "حماية البيانات والمعلومات",
+          "summary": "Classification-driven protection of data at rest, in transit and in use, ownership, privacy and secure disposal aligned with national data regulations.",
+          "map": {
+            "csf": ["PR.DS-01", "PR.DS-02", "PR.DS-10"],
+            "sp80053": ["MP-1", "MP-6", "SC-28", "AC-21", "SI-12", "PT family"],
+            "cis": ["3.1", "3.2", "3.3", "3.5", "3.12", "3.13"],
+            "iso": ["A.5.12", "A.5.13", "A.5.14", "A.5.33", "A.5.34", "A.8.10", "A.8.11", "A.8.12"],
+            "pci": ["3.1", "3.2", "3.3", "3.4", "3.5"]
+          }
+        },
+        {
+          "id": "2-8",
+          "name_en": "Cryptography",
+          "name_ar": "التشفير",
+          "summary": "Approved cryptographic standards, algorithms and key-lifecycle management per the NCA National Cryptographic Standards (NCS), including PQC-readiness planning.",
+          "map": {
+            "csf": ["PR.DS-01", "PR.DS-02"],
+            "sp80053": ["SC-12", "SC-13", "SC-17", "SC-8(1)"],
+            "cis": ["3.6", "3.10", "3.11"],
+            "iso": ["A.8.24"],
+            "pci": ["3.6", "3.7", "4.2"]
+          }
+        },
+        {
+          "id": "2-9",
+          "name_en": "Backup and Recovery Management",
+          "name_ar": "إدارة النسخ الاحتياطية",
+          "summary": "Scoped, scheduled and protected backups of information and technology assets with periodic restoration testing.",
+          "map": {
+            "csf": ["PR.DS-11", "RC.RP-03"],
+            "sp80053": ["CP-9", "CP-10", "MP-4"],
+            "cis": ["11.1", "11.2", "11.3", "11.4", "11.5"],
+            "iso": ["A.8.13"],
+            "pci": ["9.4.1", "12.10.1"]
+          }
+        },
+        {
+          "id": "2-10",
+          "name_en": "Vulnerabilities Management",
+          "name_ar": "إدارة الثغرات",
+          "summary": "Continuous vulnerability identification, risk-based classification and remediation with timely patching of critical exposures.",
+          "map": {
+            "csf": ["ID.RA-01", "ID.RA-08", "PR.PS-02"],
+            "sp80053": ["RA-5", "SI-2", "SI-5"],
+            "cis": ["7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7"],
+            "iso": ["A.8.8"],
+            "pci": ["6.3", "11.3"]
+          }
+        },
+        {
+          "id": "2-11",
+          "name_en": "Penetration Testing",
+          "name_ar": "اختبار الاختراق",
+          "summary": "Scoped, periodic penetration testing of externally-facing and critical services by qualified testers, with tracked remediation.",
+          "map": {
+            "csf": ["ID.IM-02", "ID.RA-01"],
+            "sp80053": ["CA-8", "RA-5(11)"],
+            "cis": ["18.1", "18.2", "18.3", "18.5"],
+            "iso": ["A.8.8", "A.5.35"],
+            "pci": ["11.4"]
+          }
+        },
+        {
+          "id": "2-12",
+          "name_en": "Cybersecurity Event Logs and Monitoring Management",
+          "name_ar": "إدارة سجلات الأحداث ومراقبة الأمن السيبراني",
+          "summary": "Centralized log collection (SIEM), 24/7 monitoring of critical assets and privileged accounts, and 12-month log retention.",
+          "map": {
+            "csf": ["DE.CM-01", "DE.CM-03", "DE.CM-06", "DE.AE-02", "DE.AE-03"],
+            "sp80053": ["AU-2", "AU-3", "AU-6", "AU-11", "AU-12", "SI-4"],
+            "cis": ["8.1", "8.2", "8.5", "8.9", "8.11", "13.1"],
+            "iso": ["A.8.15", "A.8.16", "A.8.17"],
+            "pci": ["10.2", "10.3", "10.4", "10.5"]
+          }
+        },
+        {
+          "id": "2-13",
+          "name_en": "Cybersecurity Incident and Threat Management",
+          "name_ar": "إدارة حوادث وتهديدات الأمن السيبراني",
+          "summary": "Incident response plans and classification, NCA reporting obligations, and consumption of proactive threat intelligence.",
+          "map": {
+            "csf": ["RS.MA", "RS.AN", "RS.CO-02", "RS.MI", "ID.RA-02", "ID.RA-03"],
+            "sp80053": ["IR-1", "IR-4", "IR-5", "IR-6", "IR-8", "PM-16"],
+            "cis": ["17.1", "17.2", "17.3", "17.4", "17.6", "17.9"],
+            "iso": ["A.5.7", "A.5.24", "A.5.25", "A.5.26", "A.5.27", "A.5.28"],
+            "pci": ["12.10"]
+          }
+        },
+        {
+          "id": "2-14",
+          "name_en": "Physical Security",
+          "name_ar": "الأمن المادي",
+          "summary": "Protection of information and technology assets from unauthorized physical access, including CCTV, entry controls and secure destruction.",
+          "map": {
+            "csf": ["PR.AA-06", "PR.IR-02"],
+            "sp80053": ["PE-1", "PE-2", "PE-3", "PE-6", "PE-8", "MP-6"],
+            "cis": [],
+            "iso": ["A.7.1", "A.7.2", "A.7.3", "A.7.4", "A.7.5", "A.7.6", "A.7.10", "A.7.14"],
+            "pci": ["9.2", "9.3", "9.4"]
+          }
+        },
+        {
+          "id": "2-15",
+          "name_en": "Web Application Security",
+          "name_ar": "حماية تطبيقات الويب",
+          "summary": "WAF protection, multi-tier architecture, secure protocols (HTTPS), secure usage policy and MFA for user access to external web applications.",
+          "map": {
+            "csf": ["PR.PS-06", "PR.AA-03"],
+            "sp80053": ["SA-11", "SI-10", "SC-8", "SC-7"],
+            "cis": ["16.8", "16.10", "16.11", "13.10"],
+            "iso": ["A.8.26", "A.8.28", "A.8.29"],
+            "pci": ["6.2", "6.4"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name_en": "Cybersecurity Resilience",
+      "name_ar": "صمود الأمن السيبراني",
+      "subdomains": [
+        {
+          "id": "3-1",
+          "name_en": "Cybersecurity Resilience Aspects of Business Continuity Management (BCM)",
+          "name_ar": "جوانب صمود الأمن السيبراني في إدارة استمرارية الأعمال",
+          "summary": "Cybersecurity resilience requirements embedded in BCM: response plans for cyber disruption, DR planning and continuity of security operations.",
+          "map": {
+            "csf": ["PR.IR-03", "PR.IR-04", "RC.RP", "RC.CO"],
+            "sp80053": ["CP-1", "CP-2", "CP-4", "CP-7", "CP-8", "IR-8"],
+            "cis": ["11.1", "17.4"],
+            "iso": ["A.5.29", "A.5.30", "A.8.14", "A.8.6"],
+            "pci": ["12.10.1"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name_en": "Third-Party and Cloud Computing Cybersecurity",
+      "name_ar": "الأمن السيبراني المتعلق بالأطراف الخارجية والحوسبة السحابية",
+      "subdomains": [
+        {
+          "id": "4-1",
+          "name_en": "Third-Party Cybersecurity",
+          "name_ar": "الأمن السيبراني المتعلق بالأطراف الخارجية",
+          "summary": "Risk-managed outsourcing and managed services: contractual security clauses, screening, risk assessment before engagement and for offshore support.",
+          "map": {
+            "csf": ["GV.SC-01", "GV.SC-04", "GV.SC-06", "GV.SC-07", "GV.SC-09"],
+            "sp80053": ["SR-1", "SR-2", "SR-3", "SR-5", "SR-6", "SA-9", "SA-4"],
+            "cis": ["15.1", "15.2", "15.4", "15.5", "15.6"],
+            "iso": ["A.5.19", "A.5.20", "A.5.21", "A.5.22"],
+            "pci": ["12.8", "12.9"]
+          }
+        },
+        {
+          "id": "4-2",
+          "name_en": "Cloud Computing and Hosting Cybersecurity",
+          "name_ar": "الأمن السيبراني المتعلق بالحوسبة السحابية والاستضافة",
+          "summary": "Risk assessment of cloud/hosting services, data classification prior to hosting, data location within Saudi Arabia where mandated, and secure exit/return of data.",
+          "map": {
+            "csf": ["GV.SC-05", "GV.SC-10", "ID.AM-04"],
+            "sp80053": ["SA-9", "AC-20", "SR-2", "SC-28"],
+            "cis": ["15.3", "15.7", "3.4"],
+            "iso": ["A.5.23", "A.5.21"],
+            "pci": ["12.8.2", "12.8.4"]
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+const DATA = JSON.parse(document.getElementById('ecc-data').textContent);
+const FW = [
+  {key:'csf', label:'NIST CSF 2.0', color:'var(--csf)'},
+  {key:'sp80053', label:'SP 800-53 R5', color:'var(--sp)'},
+  {key:'cis', label:'CIS v8.1', color:'var(--cis)'},
+  {key:'iso', label:'ISO 27001:2022', color:'var(--iso)'},
+  {key:'pci', label:'PCI DSS v4', color:'var(--pci)'}
+];
+const state = { q:'', on:Object.fromEntries(FW.map(f=>[f.key,true])), allOpen:false };
+
+document.getElementById('disclaimer').textContent = DATA.meta.disclaimer;
+document.getElementById('refCount').textContent =
+  DATA.domains.flatMap(d=>d.subdomains).reduce((n,s)=>n+FW.reduce((m,f)=>m+(s.map[f.key]||[]).length,0),0);
+
+/* framework toggles */
+const tgl = document.getElementById('fwToggles');
+FW.forEach(f=>{
+  const b=document.createElement('button');
+  b.className='fw-toggle on'; b.style.setProperty('--c',f.color);
+  b.setAttribute('aria-pressed','true');
+  b.innerHTML=`<span class="sw"></span>${f.label}`;
+  b.onclick=()=>{ state.on[f.key]=!state.on[f.key];
+    b.classList.toggle('on',state.on[f.key]);
+    b.setAttribute('aria-pressed',state.on[f.key]);
+    render(); };
+  tgl.appendChild(b);
+});
+
+const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hl = (s,q)=>{ if(!q) return esc(s);
+  const i=s.toLowerCase().indexOf(q.toLowerCase()); if(i<0) return esc(s);
+  return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length)); };
+
+function matches(sub,q){
+  if(!q) return true;
+  const hay=[sub.id,sub.name_en,sub.name_ar,sub.summary,
+    ...FW.flatMap(f=>sub.map[f.key]||[])].join(' ').toLowerCase();
+  return hay.includes(q.toLowerCase());
+}
+
+const app=document.getElementById('app');
+function render(){
+  const q=state.q.trim();
+  app.innerHTML='';
+  let shown=0;
+  DATA.domains.forEach(dom=>{
+    const subs=dom.subdomains.filter(s=>matches(s,q));
+    if(!subs.length) return;
+    shown+=subs.length;
+    const sec=document.createElement('section');
+    sec.className='domain';
+    sec.innerHTML=`<div class="dom-head">
+      <span class="dom-num">D${dom.id}</span>
+      <h2>${esc(dom.name_en)}</h2>
+      <span class="ar">${esc(dom.name_ar)}</span>
+      <span class="count">${subs.length}/${dom.subdomains.length} subdomains</span>
+    </div>`;
+    subs.forEach(sub=>{
+      const el=document.createElement('div');
+      el.className='sub'+((q||state.allOpen)?' open':'');
+      const minis=FW.map(f=>{
+        const n=(sub.map[f.key]||[]).length;
+        return `<span class="mini ${n?'':'zero'}" style="--c:${f.color}" title="${f.label}">${n}</span>`;
+      }).join('');
+      const cols=FW.map(f=>{
+        const refs=sub.map[f.key]||[];
+        const body=refs.length
+          ? `<div class="refs">${refs.map(r=>`<span class="ref">${hl(r,q)}</span>`).join('')}</div>`
+          : `<div class="none">— no direct mapping</div>`;
+        return `<div class="fw-col ${state.on[f.key]?'':'off'}" style="--c:${f.color}">
+          <h4><span class="sw"></span>${f.label}</h4>${body}</div>`;
+      }).join('');
+      el.innerHTML=`
+        <button class="sub-head" aria-expanded="${(q||state.allOpen)?'true':'false'}">
+          <span class="sub-id">${esc(sub.id)}</span>
+          <span class="sub-names">
+            <div class="en">${hl(sub.name_en,q)}</div>
+            <div class="ar">${hl(sub.name_ar,q)}</div>
+          </span>
+          <span class="sub-mini">${minis}</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="sub-body"><div class="sub-body-inner"><div class="rail-pad">
+          <p class="summary">${hl(sub.summary,q)}</p>
+          <div class="map-grid">${cols}</div>
+        </div></div></div>`;
+      el.querySelector('.sub-head').onclick=e=>{
+        el.classList.toggle('open');
+        e.currentTarget.setAttribute('aria-expanded',el.classList.contains('open'));
+      };
+      sec.appendChild(el);
+    });
+    app.appendChild(sec);
+  });
+  document.getElementById('noResults').classList.toggle('show',shown===0);
+}
+
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;render();});
+document.getElementById('expandAll').onclick=function(){
+  state.allOpen=!state.allOpen;
+  this.textContent=state.allOpen?'Collapse all':'Expand all';
+  render();
+};
+
+/* exports */
+function download(name,mime,content){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type:mime}));
+  a.download=name;a.click();URL.revokeObjectURL(a.href);
+}
+document.getElementById('jsonBtn').onclick=()=>download('nca-ecc-crosswalk.json','application/json',JSON.stringify(DATA,null,2));
+document.getElementById('csvBtn').onclick=()=>{
+  const rows=[['ECC ID','Subdomain (EN)','Subdomain (AR)','Domain',...FW.map(f=>f.label)]];
+  DATA.domains.forEach(d=>d.subdomains.forEach(s=>rows.push([
+    s.id,s.name_en,s.name_ar,d.name_en,...FW.map(f=>(s.map[f.key]||[]).join('; '))
+  ])));
+  const csv='\uFEFF'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  download('nca-ecc-crosswalk.csv','text/csv;charset=utf-8',csv);
+};
+
+render();
+</script>
+</body>
+</html>
