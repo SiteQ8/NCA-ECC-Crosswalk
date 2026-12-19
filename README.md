@@ -24,6 +24,10 @@
 - Audit planning and Statement of Applicability preparation
 - Feeding GRC platforms via the JSON dataset
 
+## Enforcement
+
+Non-compliance with the ECC now carries a published price. On 30 October 2026 the NCA published its classification schedule of cybersecurity violations and corresponding penalties, issued under the Statutory Enablers of Royal Decree M/117. Not complying with the Essential Cybersecurity Controls is violation 6 in that schedule, graded high severity, with fines that scale with the size of the entity: from SAR 15,000 for a micro enterprise up to SAR 5 million for a large one. Repeat violations within two years raise the fine, and so does owning, operating or hosting critical national infrastructure. Source: [NCA announcement and schedule](https://nca.gov.sa/ar/news/cybersecurity-violations/) (Arabic).
+
 ## Data model
 
 ```json
