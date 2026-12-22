@@ -9,7 +9,7 @@
 
 # NCA ECC Crosswalk
 
-A table that sets the Saudi Essential Cybersecurity Controls (ECC-2:2024), issued by the National Cybersecurity Authority, beside the matching references in five other frameworks. Each of the 28 subdomains has a row with its English and Arabic names, a one sentence summary and its references.
+A table that sets the Saudi Essential Cybersecurity Controls (ECC-2:2024), issued by the National Cybersecurity Authority, beside the matching references in five other frameworks. Each of the 28 subdomains has a row with its English and Arabic names, a one-sentence summary and its references.
 
 Open it at [siteq8.github.io/NCA-ECC-Crosswalk](https://siteq8.github.io/NCA-ECC-Crosswalk/).
 
@@ -68,8 +68,8 @@ Its information is used to update his textbook, [Cybersecurity in the Gulf](http
 
 - The schedule of violations and penalties the NCA published in October 2026 (chapter 3, National Cybersecurity Governance)
 - The 28 subdomains of the Saudi ECC, each with its references in five frameworks (chapter 4, Laws, Regulations, and Standards)
-- What the Saudi requirements for cryptography answer to in NIST and PCI DSS (chapter 7, Cryptography and Trust Infrastructure)
-- What the cloud and hosting requirements answer to in ISO/IEC 27001 and the CIS Controls (chapter 8, Network and Cloud Security, Residency and Sovereignty)
+- What the Saudi requirements for cryptography correspond to in NIST and PCI DSS (chapter 7, Cryptography and Trust Infrastructure)
+- What the cloud and hosting requirements correspond to in ISO/IEC 27001 and the CIS Controls (chapter 8, Network and Cloud Security, Residency and Sovereignty)
 
 The [About page](https://siteq8.github.io/NCA-ECC-Crosswalk/about/) shows where each of these lands in the book.
 
@@ -101,6 +101,6 @@ The [About page](https://siteq8.github.io/NCA-ECC-Crosswalk/about/) shows where 
 </div>
 <!-- /about -->
 
-## Licence
+## License
 
 MIT

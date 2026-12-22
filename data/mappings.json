@@ -6,10 +6,10 @@
     "version": "1.1.0",
     "author": "Ali AlEnezi",
     "license": "MIT",
-    "disclaimer": "Reference mapping at the ECC subdomain level, prepared for gap-analysis and audit-planning purposes. This is an independent community resource and is not an official publication of the NCA, NIST, CIS, ISO/IEC, or PCI SSC. Always validate against the authoritative texts.",
+    "disclaimer": "Independent work by Ali AlEnezi, made at the level of the subdomain for gap analysis and audit planning. It is not a publication of the NCA, NIST, CIS, ISO/IEC or PCI SSC, so check the official texts before you rely on it.",
     "frameworks": {
       "csf": { "name": "NIST CSF 2.0", "org": "NIST", "url": "https://www.nist.gov/cyberframework" },
-      "sp80053": { "name": "NIST SP 800-53 Rev.5", "org": "NIST", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final" },
+      "sp80053": { "name": "NIST SP 800-53 Rev. 5", "org": "NIST", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final" },
       "cis": { "name": "CIS Controls v8.1", "org": "Center for Internet Security", "url": "https://www.cisecurity.org/controls/v8-1" },
       "iso": { "name": "ISO/IEC 27001:2022", "org": "ISO/IEC", "url": "https://www.iso.org/standard/27001" },
       "pci": { "name": "PCI DSS v4.0.1", "org": "PCI SSC", "url": "https://www.pcisecuritystandards.org/" }
@@ -39,7 +39,7 @@
           "id": "1-2",
           "name_en": "Cybersecurity Management",
           "name_ar": "إدارة الأمن السيبراني",
-          "summary": "A cybersecurity department independent of IT, cybersecurity positions filled by full time and qualified Saudi professionals, and a supervisory committee.",
+          "summary": "A cybersecurity department independent of IT, cybersecurity positions filled by full-time and qualified Saudi professionals, and a supervisory committee.",
           "map": {
             "csf": ["GV.RR-01", "GV.RR-02", "GV.RR-03", "GV.OV"],
             "sp80053": ["PM-2", "PM-13", "PM-29"],
@@ -176,7 +176,7 @@
           "id": "2-2",
           "name_en": "Identity and Access Management",
           "name_ar": "إدارة هويات الدخول والصلاحيات",
-          "summary": "Sign in with a user name and password, MFA for remote and privileged access, need to know, least privilege and segregation of duties, privileged access management and periodic reviews of accounts and rights.",
+          "summary": "Sign-in with a user name and password, MFA for remote and privileged access, need to know, least privilege and segregation of duties, privileged access management and periodic reviews of accounts and rights.",
           "map": {
             "csf": ["PR.AA-01", "PR.AA-03", "PR.AA-05"],
             "sp80053": ["AC-2", "AC-3", "AC-5", "AC-6", "IA-2", "IA-4", "IA-5"],
@@ -202,7 +202,7 @@
           "id": "2-4",
           "name_en": "Email Protection",
           "name_ar": "حماية البريد الإلكتروني",
-          "summary": "Filtering of phishing and spam, MFA for remote and webmail access, archiving and backup, protection from advanced threats and zero day malware, and SPF, DKIM and DMARC.",
+          "summary": "Filtering of phishing and spam, MFA for remote and webmail access, archiving and backup, protection from advanced threats and zero-day malware, and SPF, DKIM and DMARC.",
           "map": {
             "csf": ["PR.AA-03", "DE.CM-09"],
             "sp80053": ["IA-2", "SI-3", "SI-8", "SC-44"],
@@ -345,7 +345,7 @@
           "id": "2-15",
           "name_en": "Web Application Security",
           "name_ar": "حماية تطبيقات الويب",
-          "summary": "For external web applications: a web application firewall, a multi tier architecture, secure protocols such as HTTPS, a usage policy for users, and authentication factors chosen by an impact assessment.",
+          "summary": "For external web applications: a web application firewall, a multi-tier architecture, secure protocols such as HTTPS, a usage policy for users, and authentication factors chosen by an impact assessment.",
           "map": {
             "csf": ["PR.AA-03", "PR.DS-02", "PR.IR-01", "PR.PS-06"],
             "sp80053": ["IA-8", "SA-11", "SC-7", "SC-8", "SI-10"],
@@ -385,7 +385,7 @@
           "id": "4-1",
           "name_en": "Third-Party Cybersecurity",
           "name_ar": "الأمن السيبراني المتعلق بالأطراف الخارجية",
-          "summary": "Contracts with non-disclosure, secure removal of data at the end and contacts for incidents, a risk assessment before outsourcing or managed services, and monitoring centers that work by remote access located in Saudi Arabia.",
+          "summary": "Contracts with non-disclosure, secure removal of data at the end and contacts for incidents, a risk assessment before outsourcing or managed services, and remote monitoring centers located in Saudi Arabia.",
           "map": {
             "csf": ["GV.SC-01", "GV.SC-04", "GV.SC-05", "GV.SC-06", "GV.SC-07", "GV.SC-08", "GV.SC-09", "GV.SC-10"],
             "sp80053": ["SR-1", "SR-2", "SR-3", "SR-5", "SR-6", "SR-8", "SA-4", "SA-9"],

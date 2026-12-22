@@ -93,10 +93,10 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 
 .foot{background:var(--rowhead);border-top:1px solid var(--line);font-size:.9375rem;color:var(--soft)}
 .foot .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 72px;align-items:start;padding-block:36px 44px}
-.foot p{max-width:46em}
+.foot p{max-width:46em;text-wrap:pretty}
 .foot nav{display:grid;gap:4px;justify-items:start}
 
-@media(max-width:1000px){
+@media screen and (max-width:1000px){
   .intro{grid-template-columns:minmax(0,1fr);padding-block:40px 44px}
   .tools{position:static}
   .get{margin-inline-start:0}
@@ -108,7 +108,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
   .sub td{display:grid;grid-template-columns:8.75rem minmax(0,1fr);gap:12px;padding-block:7px;border-top:1px solid var(--line)}
   .sub td::before{content:attr(data-fw);font-size:.875rem;color:var(--soft)}
 }
-@media(max-width:560px){
+@media screen and (max-width:560px){
   .top{gap:8px 16px}
   .top b{font-size:.9375rem}
   .find{flex-basis:100%;max-width:none}
@@ -116,9 +116,24 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
   .foot .w{grid-template-columns:minmax(0,1fr)}
 }
 @media print{
-  .tools,.lnk{display:none}
+  @page{size:A4 landscape;margin:12mm}
+  .tools,.lnk,.foot nav{display:none}
   .band{background:none;color:#000}
   .band *{color:#000!important}
+  .w{width:100%}
+  .intro{padding-block:14px 0}
+  h1{font-size:1.75rem}
+  .intro [lang="ar"]{margin-top:6px;font-size:1rem}
+  .intro>p{font-size:.875rem}
+  table{font-size:.8125rem}
+  thead th{position:static}
+  main{padding-block:0 12px}
+  .sub th,.sub td{padding-block:9px 11px}
+  .sub p{margin-top:3px;font-size:.75rem;line-height:1.5}
+  .dom th{padding-top:20px}
+  .dom,.sub,.foot{break-inside:avoid}
+  .dom{break-after:avoid}
+  .foot .w{padding-block:16px 0}
 }
 </style>
 <link rel="stylesheet" href="about/guide.css">
@@ -175,10 +190,10 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
     "version": "1.1.0",
     "author": "Ali AlEnezi",
     "license": "MIT",
-    "disclaimer": "Reference mapping at the ECC subdomain level, prepared for gap-analysis and audit-planning purposes. This is an independent community resource and is not an official publication of the NCA, NIST, CIS, ISO/IEC, or PCI SSC. Always validate against the authoritative texts.",
+    "disclaimer": "Independent work by Ali AlEnezi, made at the level of the subdomain for gap analysis and audit planning. It is not a publication of the NCA, NIST, CIS, ISO/IEC or PCI SSC, so check the official texts before you rely on it.",
     "frameworks": {
       "csf": { "name": "NIST CSF 2.0", "org": "NIST", "url": "https://www.nist.gov/cyberframework" },
-      "sp80053": { "name": "NIST SP 800-53 Rev.5", "org": "NIST", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final" },
+      "sp80053": { "name": "NIST SP 800-53 Rev. 5", "org": "NIST", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final" },
       "cis": { "name": "CIS Controls v8.1", "org": "Center for Internet Security", "url": "https://www.cisecurity.org/controls/v8-1" },
       "iso": { "name": "ISO/IEC 27001:2022", "org": "ISO/IEC", "url": "https://www.iso.org/standard/27001" },
       "pci": { "name": "PCI DSS v4.0.1", "org": "PCI SSC", "url": "https://www.pcisecuritystandards.org/" }
@@ -208,7 +223,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
           "id": "1-2",
           "name_en": "Cybersecurity Management",
           "name_ar": "إدارة الأمن السيبراني",
-          "summary": "A cybersecurity department independent of IT, cybersecurity positions filled by full time and qualified Saudi professionals, and a supervisory committee.",
+          "summary": "A cybersecurity department independent of IT, cybersecurity positions filled by full-time and qualified Saudi professionals, and a supervisory committee.",
           "map": {
             "csf": ["GV.RR-01", "GV.RR-02", "GV.RR-03", "GV.OV"],
             "sp80053": ["PM-2", "PM-13", "PM-29"],
@@ -345,7 +360,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
           "id": "2-2",
           "name_en": "Identity and Access Management",
           "name_ar": "إدارة هويات الدخول والصلاحيات",
-          "summary": "Sign in with a user name and password, MFA for remote and privileged access, need to know, least privilege and segregation of duties, privileged access management and periodic reviews of accounts and rights.",
+          "summary": "Sign-in with a user name and password, MFA for remote and privileged access, need to know, least privilege and segregation of duties, privileged access management and periodic reviews of accounts and rights.",
           "map": {
             "csf": ["PR.AA-01", "PR.AA-03", "PR.AA-05"],
             "sp80053": ["AC-2", "AC-3", "AC-5", "AC-6", "IA-2", "IA-4", "IA-5"],
@@ -371,7 +386,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
           "id": "2-4",
           "name_en": "Email Protection",
           "name_ar": "حماية البريد الإلكتروني",
-          "summary": "Filtering of phishing and spam, MFA for remote and webmail access, archiving and backup, protection from advanced threats and zero day malware, and SPF, DKIM and DMARC.",
+          "summary": "Filtering of phishing and spam, MFA for remote and webmail access, archiving and backup, protection from advanced threats and zero-day malware, and SPF, DKIM and DMARC.",
           "map": {
             "csf": ["PR.AA-03", "DE.CM-09"],
             "sp80053": ["IA-2", "SI-3", "SI-8", "SC-44"],
@@ -514,7 +529,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
           "id": "2-15",
           "name_en": "Web Application Security",
           "name_ar": "حماية تطبيقات الويب",
-          "summary": "For external web applications: a web application firewall, a multi tier architecture, secure protocols such as HTTPS, a usage policy for users, and authentication factors chosen by an impact assessment.",
+          "summary": "For external web applications: a web application firewall, a multi-tier architecture, secure protocols such as HTTPS, a usage policy for users, and authentication factors chosen by an impact assessment.",
           "map": {
             "csf": ["PR.AA-03", "PR.DS-02", "PR.IR-01", "PR.PS-06"],
             "sp80053": ["IA-8", "SA-11", "SC-7", "SC-8", "SI-10"],
@@ -554,7 +569,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
           "id": "4-1",
           "name_en": "Third-Party Cybersecurity",
           "name_ar": "الأمن السيبراني المتعلق بالأطراف الخارجية",
-          "summary": "Contracts with non-disclosure, secure removal of data at the end and contacts for incidents, a risk assessment before outsourcing or managed services, and monitoring centers that work by remote access located in Saudi Arabia.",
+          "summary": "Contracts with non-disclosure, secure removal of data at the end and contacts for incidents, a risk assessment before outsourcing or managed services, and remote monitoring centers located in Saudi Arabia.",
           "map": {
             "csf": ["GV.SC-01", "GV.SC-04", "GV.SC-05", "GV.SC-06", "GV.SC-07", "GV.SC-08", "GV.SC-09", "GV.SC-10"],
             "sp80053": ["SR-1", "SR-2", "SR-3", "SR-5", "SR-6", "SR-8", "SA-4", "SA-9"],
@@ -584,7 +599,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 <script>
 const DATA = JSON.parse(document.getElementById('ecc-data').textContent);
 const SHORT = { csf: 'CSF 2.0', sp80053: 'SP 800-53', cis: 'CIS v8.1', iso: 'ISO 27001', pci: 'PCI DSS' };
-const FW = Object.keys(SHORT).map(key => ({ key, short: SHORT[key], label: DATA.meta.frameworks[key].name, url: DATA.meta.frameworks[key].url, on: true }));
+const FW = Object.keys(SHORT).map(key => ({ key, short: SHORT[key], label: DATA.meta.frameworks[key].name, head: DATA.meta.frameworks[key].name.replace('Rev. ', 'Rev.&nbsp;'), url: DATA.meta.frameworks[key].url, on: true }));
 const el = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let q = '';
@@ -594,14 +609,14 @@ const hl = s => {
   return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length));
 };
 const words = s => [s.id, s.name_en, s.name_ar, s.summary, ...FW.flatMap(f => s.map[f.key])].join(' ').toLowerCase();
-const cell = (s, f) => '<td data-fw="' + f.label + '">' + (s.map[f.key].length
+const cell = (s, f) => '<td data-fw="' + f.head + '">' + (s.map[f.key].length
   ? '<div>' + s.map[f.key].map(r => '<span' + (r.length > 16 ? ' class="long"' : '') + '>' + hl(r) + '</span>').join(' ') + '</div>'
   : '<i>no direct match</i>') + '</td>';
 
 function render() {
   const on = FW.filter(f => f.on);
   let shown = 0;
-  let html = '<thead><tr><th scope="col">ECC-2:2024</th>' + on.map(f => '<th scope="col"><a href="' + f.url + '" rel="noopener">' + f.label + '</a></th>').join('') + '</tr></thead>';
+  let html = '<thead><tr><th scope="col">ECC-2:2024</th>' + on.map(f => '<th scope="col"><a href="' + f.url + '" rel="noopener">' + f.head + '</a></th>').join('') + '</tr></thead>';
   DATA.domains.forEach(d => {
     const subs = d.subdomains.filter(s => !q || words(s).includes(q));
     if (!subs.length) return;
