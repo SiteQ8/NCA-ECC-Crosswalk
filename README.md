@@ -1,34 +1,36 @@
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
+    <img src="about/logo.svg" height="84" alt="NCA ECC Crosswalk">
+  </picture>
+</p>
+<!-- /logo -->
+
 # NCA ECC Crosswalk
 
-**Interactive crosswalk mapping the Saudi National Cybersecurity Authority (NCA) Essential Cybersecurity Controls, ECC‑2:2024, to five international frameworks.**
+A table that sets the Saudi Essential Cybersecurity Controls (ECC-2:2024), issued by the National Cybersecurity Authority, beside the matching references in five other frameworks. Each of the 28 subdomains has a row with its English and Arabic names, a one sentence summary and its references.
 
-🔗 **Live app:** https://siteq8.github.io/NCA-ECC-Crosswalk/
+Open it at [siteq8.github.io/NCA-ECC-Crosswalk](https://siteq8.github.io/NCA-ECC-Crosswalk/).
 
-| Baseline | Mapped to |
-|---|---|
-| [NCA ECC‑2:2024](https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/): 4 domains · 28 subdomains · 108 main controls · 92 subcontrols | NIST CSF 2.0 · NIST SP 800‑53 Rev.5 · CIS Controls v8.1 · ISO/IEC 27001:2022 · PCI DSS v4.0.1 |
+![The table with the first subdomains of the ECC](about/shot-en.webp)
 
-## Features
+| From | To |
+| --- | --- |
+| [NCA ECC-2:2024](https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/): 4 domains, 28 subdomains, 108 main controls, 92 subcontrols | NIST CSF 2.0, NIST SP 800-53 Rev. 5, CIS Controls v8.1, ISO/IEC 27001:2022, PCI DSS v4.0.1 |
 
-- **Full ECC‑2:2024 coverage**: all 28 subdomains across Governance, Defense, Resilience, and Third‑Party & Cloud, with bilingual English/Arabic subdomain names.
-- **Live search**: query by ECC ID (`2-8`), framework reference (`AC-19`, `A.8.24`, `12.10`), keyword (`MFA`), or Arabic (`التشفير`); matches are highlighted.
-- **Framework toggles**: show only the frameworks in your audit scope.
-- **One‑click export**: download the full crosswalk as CSV (Excel‑ready, UTF‑8 BOM for Arabic) or JSON.
-- **Machine‑readable dataset**: [`data/mappings.json`](data/mappings.json) for compliance‑as‑code pipelines, GRC tooling, and automation.
-- **Zero dependencies**: a single static HTML file. Clone it, open it, or host it anywhere.
+## Using it
 
-## Use cases
+- Search by an ECC number (`2-8`), a reference (`AC-19`, `A.8.24`, `12.10`), a word (`MFA`) or its Arabic name (`التشفير`).
+- Clear the frameworks that are outside your scope and their columns go.
+- Download the whole table as CSV, with Arabic names that open correctly in a spreadsheet, or as JSON.
+- Point to one row with its address, for example `#ecc-2-8`.
 
-- Gap analysis when adopting ECC‑2:2024 alongside an existing ISO 27001 ISMS or NIST program
-- Evidence reuse: satisfy multiple frameworks with one control implementation
-- Audit planning and Statement of Applicability preparation
-- Feeding GRC platforms via the JSON dataset
+The page is a single file with no libraries and no requests to other sites, so it also works from a local copy.
 
-## Enforcement
+## The data
 
-Non-compliance with the ECC now carries a published price. On 30 October 2026 the NCA published its classification schedule of cybersecurity violations and corresponding penalties, issued under the Statutory Enablers of Royal Decree M/117. Not complying with the Essential Cybersecurity Controls is violation 6 in that schedule, graded high severity, with fines that scale with the size of the entity: from SAR 15,000 for a micro enterprise up to SAR 5 million for a large one. Repeat violations within two years raise the fine, and so does owning, operating or hosting critical national infrastructure. Source: [NCA announcement and schedule](https://nca.gov.sa/ar/news/cybersecurity-violations/) (Arabic).
-
-## Data model
+The table is read from the data inside `index.html`, and the same data is in [`data/mappings.json`](data/mappings.json) for use in other programs. When you change one, change the other.
 
 ```json
 {
@@ -37,7 +39,7 @@ Non-compliance with the ECC now carries a published price. On 30 October 2026 th
   "name_ar": "التشفير",
   "map": {
     "csf": ["PR.DS-01", "PR.DS-02"],
-    "sp80053": ["SC-12", "SC-13", "SC-17"],
+    "sp80053": ["SC-12", "SC-13", "SC-17", "SC-8(1)"],
     "cis": ["3.6", "3.10", "3.11"],
     "iso": ["A.8.24"],
     "pci": ["3.6", "3.7", "4.2"]
@@ -45,16 +47,60 @@ Non-compliance with the ECC now carries a published price. On 30 October 2026 th
 }
 ```
 
-## Disclaimer
+## Penalties
 
-This is an **independent community reference mapping at the ECC subdomain level**, prepared for gap‑analysis and audit‑planning purposes. It is **not** an official publication of the NCA, NIST, CIS, ISO/IEC, or the PCI Security Standards Council. Mappings indicate thematic alignment, not equivalence, always validate against the authoritative framework texts before relying on them for compliance decisions.
+On 30 October 2026 the NCA published its schedule of cybersecurity violations and penalties, issued under Royal Decree M/117. Not complying with the ECC is violation 6 in that schedule and is graded high. The fine grows with the size of the entity, from SAR 15,000 for a micro enterprise to SAR 5 million for a large one. Repeating the violation within two years raises it, and so does owning, operating or hosting critical national infrastructure. The source is the [announcement and schedule](https://nca.gov.sa/ar/news/cybersecurity-violations/) in Arabic.
 
-## Contributing
+## Limits
 
-Corrections and refinements to the mappings are welcome, open an issue or PR against `data/mappings.json` (the HTML embeds the same dataset).
+The mapping is made at the level of the subdomain, not the single control. References in one row deal with the same subject, and meeting one does not mean meeting the other. It is independent work and not a publication of the NCA, NIST, CIS, ISO or PCI SSC, so check the official texts before you rely on it.
 
-## Author
+Corrections are welcome as an issue. Name the row, the reference and the reason.
 
-**Ali AlEnezi**, [3li.info](https://3li.info) · [@SiteQ8](https://github.com/SiteQ8)
+<!-- about -->
+## The author and the book
 
-MIT License
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+NCA ECC Crosswalk is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Clause numbers change whenever a standard is reissued. They are corrected here once, and the crosswalks in the book’s appendices are checked against the same file. It adds:
+
+- The schedule of violations and penalties the NCA published in October 2026 (chapter 3, National Cybersecurity Governance)
+- The 28 subdomains of the Saudi ECC, each with its references in five frameworks (chapter 4, Laws, Regulations, and Standards)
+- What the Saudi requirements for cryptography answer to in NIST and PCI DSS (chapter 7, Cryptography and Trust Infrastructure)
+- What the cloud and hosting requirements answer to in ISO/IEC 27001 and the CIS Controls (chapter 8, Network and Cloud Security, Residency and Sovereignty)
+
+The [About page](https://siteq8.github.io/NCA-ECC-Crosswalk/about/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+جدول يضع الضوابط الأساسية للأمن السيبراني في السعودية أمام ما يقابلها في خمسة أطر ومعايير دولية، لمن يحلل الفجوات أو يستعد لتدقيق.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+تتغير أرقام البنود كلما صدرت نسخة جديدة من معيار، فيصحح الرقم هنا مرة واحدة، ثم تراجع على الملف نفسه خرائط الأطر في آخر فصول الكتاب.
+
+- المكونات الفرعية الثمانية والعشرون في الضوابط السعودية ومراجع كل منها في خمسة أطر (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- جدول المخالفات والعقوبات الذي نشرته الهيئة في أكتوبر 2026 (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- ما يقابل متطلبات التشفير وإدارة المفاتيح السعودية في NIST وPCI DSS (الفصل 5، التشفير)
+- ما يقابل متطلبات السحابة والاستضافة في ISO/IEC 27001 وضوابط CIS (الفصل 10، أمن الحوسبة السحابية)
+
+في [صفحة عن الأداة](https://siteq8.github.io/NCA-ECC-Crosswalk/about/ar/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
+
+</div>
+<!-- /about -->
+
+## Licence
+
+MIT

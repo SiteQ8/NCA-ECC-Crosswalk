@@ -1,235 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NCA ECC Crosswalk — ECC-2:2024 → NIST · CIS · ISO · PCI</title>
-<meta name="description" content="Interactive crosswalk mapping Saudi NCA Essential Cybersecurity Controls (ECC-2:2024) to NIST CSF 2.0, NIST SP 800-53 Rev.5, CIS Controls v8.1, ISO/IEC 27001:2022 and PCI DSS v4.0.1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCA ECC Crosswalk | The Saudi ECC beside five frameworks</title>
+<meta name="description" content="Every subdomain of the Saudi Essential Cybersecurity Controls, ECC-2:2024, with the matching references in NIST CSF 2.0, NIST SP 800-53, CIS Controls v8.1, ISO/IEC 27001:2022 and PCI DSS v4.0.1.">
 <meta name="author" content="Ali AlEnezi">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230A100C'/><path d='M50 18 82 50 50 82 18 50Z' fill='none' stroke='%2335C878' stroke-width='7'/><circle cx='50' cy='50' r='9' fill='%23CBA55A'/></svg>">
+<link rel="canonical" href="https://siteq8.github.io/NCA-ECC-Crosswalk/">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NCA ECC Crosswalk">
+<meta property="og:description" content="Every subdomain of the Saudi Essential Cybersecurity Controls with the matching references in five international frameworks.">
+<meta property="og:url" content="https://siteq8.github.io/NCA-ECC-Crosswalk/">
+<meta property="og:image" content="https://siteq8.github.io/NCA-ECC-Crosswalk/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face{font-family:Alexandria;font-weight:400;font-display:swap;src:url(about/fonts/alexandria-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;font-weight:600;font-display:swap;src:url(about/fonts/alexandria-arabic-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;font-weight:400;font-display:swap;src:url(about/fonts/alexandria-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Alexandria;font-weight:600;font-display:swap;src:url(about/fonts/alexandria-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 :root{
-  --bg:#0A100C; --panel:#0F1712; --panel2:#131E17; --panel3:#182620;
-  --line:rgba(126,166,140,.15); --line2:rgba(126,166,140,.28);
-  --text:#E9F0EA; --muted:#8AA394; --faint:#5E7566;
-  --saudi:#35C878; --saudi-deep:#1C6B45; --saudi-glow:rgba(53,200,120,.14);
-  --gold:#CBA55A;
-  --csf:#5CA8FF; --sp:#A99BFF; --cis:#F2A93B; --iso:#38D6C0; --pci:#F077B0;
-  --mono:'IBM Plex Mono',ui-monospace,monospace;
-  --sans:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;
-  --ar:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif;
-  --r:10px;
+  --paper:#f7f9f3; --band:#0b3d2e; --band-line:#2b5a4a; --band-soft:#c3d5cb; --lime:#b4ec80;
+  --ink:#13251d; --soft:#4b6056; --line:#d5ddd0; --edge:#a9b8ab; --rowhead:#e9efe3;
+  --link:#0c6a4a; --mark:#d8f5ba;
+  --font:Alexandria,system-ui,sans-serif;
+  --gap:clamp(18px,4vw,40px);
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-body{
-  background:var(--bg);color:var(--text);font-family:var(--sans);
-  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 1rem/1.6 var(--font);font-variant-numeric:tabular-nums}
+h1,h2,p,dl,dd{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.28em}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.w{width:min(1280px,100% - 2*var(--gap));margin-inline:auto}
+[lang="ar"]{line-height:1.8}
+
+.band{background:var(--band);color:#fff}
+.band :focus-visible{outline-color:var(--lime)}
+.top{display:flex;align-items:center;gap:8px 24px;min-height:76px;border-bottom:1px solid var(--band-line)}
+.top img{display:block;width:42px;height:42px;border-radius:9px;outline:1px solid var(--band-line)}
+.top b{flex:1;min-width:0;font-size:1.0625rem;font-weight:600;line-height:1.35}
+.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--band-soft);font-size:.9375rem;text-decoration:none;white-space:nowrap}
+.lnk:hover{color:#fff}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 72px;align-items:end;padding-block:56px 60px}
+h1{font-size:clamp(2rem,1.3rem + 2.3vw,3.125rem);font-weight:600;line-height:1.18;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.intro [lang="ar"]{width:fit-content;margin-top:14px;font-size:1.25rem;color:var(--lime)}
+.intro>p{color:var(--band-soft);font-size:1.0625rem}
+
+.tools{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--edge)}
+.tools .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:14px}
+.find{display:flex;align-items:center;gap:10px;flex:1 1 300px;max-width:460px;height:48px;padding-inline:14px;border:1px solid var(--edge);border-radius:6px;background:#fff}
+.find:focus-within{border-color:var(--link);outline:1px solid var(--link)}
+.find svg{flex:none;color:var(--soft)}
+.find input{flex:1;min-width:0;height:100%;border:0;background:none}
+.find input:focus{outline:none}
+.find input::placeholder{color:var(--soft);opacity:1}
+.fw{display:flex;flex-wrap:wrap;gap:0 22px;border:0;margin:0;padding:0}
+.fw label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.9375rem;white-space:nowrap;cursor:pointer}
+.fw input{width:18px;height:18px;margin:0;accent-color:var(--band)}
+.get{display:flex;gap:10px;margin-inline-start:auto}
+.btn{height:44px;padding:0 16px;border:1px solid var(--band);border-radius:6px;background:none;color:var(--band);font-size:.9375rem;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--band);color:#fff}
+
+main{padding-block:8px 72px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.9375rem}
+thead th{position:sticky;top:77px;z-index:4;padding:14px 16px 12px 0;background:var(--paper);text-align:start;vertical-align:bottom;font-weight:600;font-size:.875rem;line-height:1.4}
+thead th:first-child{width:34%}
+thead a{text-decoration:none}
+thead a:hover{text-decoration:underline}
+.dom th{padding:32px 0 14px;text-align:start;border-bottom:2px solid var(--band)}
+.dom h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-size:1.375rem;line-height:1.4;font-weight:600}
+.dom [lang="ar"]{font-size:1.125rem;font-weight:400;color:var(--soft)}
+.dom small{margin-inline-start:auto;font-size:.875rem;font-weight:400;color:var(--soft)}
+.sub th,.sub td{padding:16px 16px 18px 0;vertical-align:top;text-align:start;border-bottom:1px solid var(--line)}
+.sub th{font-weight:400;padding-inline-end:32px}
+.sub th>div{display:grid;grid-template-columns:3.25rem minmax(0,1fr)}
+.sub{scroll-margin-top:150px}
+.sub b{font-weight:600}
+.sub .id{font-weight:600;color:var(--link)}
+.sub .ar{display:block;width:fit-content;color:var(--soft)}
+.sub p{margin-top:6px;font-size:.875rem;color:var(--soft)}
+.sub td{line-height:1.75}
+.sub td span{display:inline-block;margin-inline-end:12px;white-space:nowrap}
+.sub td .long{white-space:normal}
+.sub td i{font-style:normal;color:var(--soft)}
+.sub:target th,.sub:target td{background:var(--rowhead)}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+.nothing{padding:48px 0;color:var(--soft)}
+
+.foot{background:var(--rowhead);border-top:1px solid var(--line);font-size:.9375rem;color:var(--soft)}
+.foot .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 72px;align-items:start;padding-block:36px 44px}
+.foot p{max-width:46em}
+.foot nav{display:grid;gap:4px;justify-items:start}
+
+@media(max-width:1000px){
+  .intro{grid-template-columns:minmax(0,1fr);padding-block:40px 44px}
+  .tools{position:static}
+  .get{margin-inline-start:0}
+  table,tbody,tr,.dom th{display:block}
+  thead{display:none}
+  .sub{padding-block:20px;border-bottom:1px solid var(--line)}
+  .sub th,.sub td{border:0;padding:0}
+  .sub th{display:block;padding:0 0 12px}
+  .sub td{display:grid;grid-template-columns:8.75rem minmax(0,1fr);gap:12px;padding-block:7px;border-top:1px solid var(--line)}
+  .sub td::before{content:attr(data-fw);font-size:.875rem;color:var(--soft)}
 }
-/* subtle najdi diamond field behind the header */
-.hero{
-  position:relative;border-bottom:1px solid var(--line);
-  background:
-    radial-gradient(900px 340px at 18% -10%, var(--saudi-glow), transparent 60%),
-    var(--bg);
-  overflow:hidden;
-}
-.hero::before{
-  content:"";position:absolute;inset:0;opacity:.05;pointer-events:none;
-  background-image:
-    linear-gradient(45deg, var(--saudi) 1px, transparent 1px),
-    linear-gradient(-45deg, var(--saudi) 1px, transparent 1px);
-  background-size:34px 34px;
-  mask-image:linear-gradient(to bottom, black, transparent 85%);
-  -webkit-mask-image:linear-gradient(to bottom, black, transparent 85%);
-}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.hero .wrap{position:relative;padding-top:44px;padding-bottom:26px}
-.eyebrow{
-  display:flex;align-items:center;gap:10px;font-family:var(--mono);
-  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--saudi);
-}
-.eyebrow .dot{width:7px;height:7px;background:var(--saudi);transform:rotate(45deg);display:inline-block}
-h1{font-size:clamp(28px,4.4vw,44px);font-weight:700;letter-spacing:-.02em;margin-top:14px;line-height:1.08}
-h1 .thin{color:var(--muted);font-weight:400}
-.ar-title{font-family:var(--ar);color:var(--gold);font-size:clamp(15px,2vw,19px);margin-top:8px;direction:rtl;text-align:left}
-.lede{max-width:720px;color:var(--muted);margin-top:14px;font-size:15.5px}
-.lede b{color:var(--text);font-weight:600}
-.statbar{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
-.stat{flex:1 1 130px;padding:14px 18px;border-inline-end:1px solid var(--line)}
-.stat:last-child{border-inline-end:none}
-.stat .n{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--saudi)}
-.stat:nth-child(4) .n{color:var(--gold)}
-.stat .l{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:2px}
-/* toolbar */
-.toolbar{
-  position:sticky;top:0;z-index:40;background:rgba(10,16,12,.92);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
-}
-.toolbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
-.search{
-  flex:1 1 260px;display:flex;align-items:center;gap:9px;background:var(--panel2);
-  border:1px solid var(--line2);border-radius:var(--r);padding:9px 13px;
-}
-.search:focus-within{border-color:var(--saudi);box-shadow:0 0 0 3px var(--saudi-glow)}
-.search svg{flex:none;stroke:var(--muted)}
-.search input{
-  flex:1;background:none;border:none;outline:none;color:var(--text);
-  font-family:var(--mono);font-size:13.5px;
-}
-.search input::placeholder{color:var(--faint)}
-.fw-toggles{display:flex;flex-wrap:wrap;gap:7px}
-.fw-toggle{
-  font-family:var(--mono);font-size:12px;padding:7px 12px;border-radius:999px;
-  border:1px solid var(--line2);background:var(--panel);color:var(--muted);
-  cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .15s;
-}
-.fw-toggle .sw{width:8px;height:8px;border-radius:2px;background:var(--c)}
-.fw-toggle.on{color:var(--text);border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,var(--panel))}
-.fw-toggle:not(.on){opacity:.45}
-.fw-toggle:focus-visible,.btn:focus-visible,.sub-head:focus-visible{outline:2px solid var(--saudi);outline-offset:2px}
-.btn{
-  font-family:var(--mono);font-size:12px;padding:8px 13px;border-radius:var(--r);
-  border:1px solid var(--line2);background:var(--panel);color:var(--muted);cursor:pointer;transition:all .15s;
-}
-.btn:hover{color:var(--text);border-color:var(--saudi-deep)}
-.btn.primary{color:#06130B;background:var(--saudi);border-color:var(--saudi);font-weight:600}
-.btn.primary:hover{filter:brightness(1.1)}
-/* domain sections */
-main{padding:34px 0 60px}
-.domain{margin-bottom:38px}
-.dom-head{display:flex;align-items:baseline;gap:16px;padding:0 2px 12px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
-.dom-num{
-  font-family:var(--mono);font-size:13px;color:var(--saudi);border:1px solid var(--saudi-deep);
-  padding:3px 10px;border-radius:6px;background:var(--saudi-glow);
-}
-.dom-head h2{font-size:21px;font-weight:600;letter-spacing:-.01em}
-.dom-head .ar{font-family:var(--ar);color:var(--gold);font-size:15px;direction:rtl}
-.dom-head .count{margin-inline-start:auto;font-family:var(--mono);font-size:12px;color:var(--faint)}
-/* subdomain rows */
-.sub{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin-top:12px;overflow:hidden;transition:border-color .15s}
-.sub:hover{border-color:var(--line2)}
-.sub.open{border-color:var(--saudi-deep)}
-.sub.hidden{display:none}
-.sub-head{
-  width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;background:none;border:none;
-  color:inherit;font:inherit;text-align:left;cursor:pointer;
-}
-.sub-id{
-  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--saudi);
-  background:var(--saudi-glow);border:1px solid var(--saudi-deep);
-  padding:4px 9px;border-radius:6px;flex:none;min-width:52px;text-align:center;
-}
-.sub-names{flex:1;min-width:0}
-.sub-names .en{font-weight:600;font-size:15px}
-.sub-names .ar{font-family:var(--ar);color:var(--muted);font-size:13px;direction:rtl;text-align:left;margin-top:1px}
-.sub-mini{display:flex;gap:6px;flex:none}
-.mini{
-  font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:5px;
-  color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);
-  border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
-}
-.mini.zero{opacity:.28}
-.chev{flex:none;stroke:var(--faint);transition:transform .2s}
-.sub.open .chev{transform:rotate(180deg);stroke:var(--saudi)}
-.sub-body{display:none;border-top:1px solid var(--line);background:var(--panel2)}
-.sub.open .sub-body{display:block}
-.sub-body-inner{padding:16px 16px 18px;position:relative}
-.sub-body-inner::before{ /* crosswalk rail */
-  content:"";position:absolute;left:16px;top:20px;bottom:20px;width:2px;
-  background:linear-gradient(var(--saudi),var(--saudi-deep));border-radius:2px;opacity:.7;
-}
-.rail-pad{padding-left:26px}
-.summary{color:var(--muted);font-size:14px;max-width:860px;margin-bottom:16px}
-.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.fw-col{border:1px solid color-mix(in srgb,var(--c) 25%,transparent);border-radius:var(--r);background:var(--panel);overflow:hidden}
-.fw-col.off{display:none}
-.fw-col h4{
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;font-weight:600;color:var(--c);
-  padding:8px 12px;background:color-mix(in srgb,var(--c) 9%,transparent);
-  border-bottom:1px solid color-mix(in srgb,var(--c) 20%,transparent);
-  display:flex;align-items:center;gap:7px;
-}
-.fw-col h4 .sw{width:7px;height:7px;border-radius:2px;background:var(--c);flex:none}
-.refs{display:flex;flex-wrap:wrap;gap:6px;padding:11px 12px}
-.ref{
-  font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:5px;
-  background:var(--panel3);border:1px solid var(--line2);color:var(--text);white-space:nowrap;
-}
-.ref mark{background:var(--gold);color:#111;border-radius:2px;padding:0 1px}
-.none{font-family:var(--mono);font-size:12px;color:var(--faint);padding:11px 12px}
-.no-results{display:none;text-align:center;color:var(--faint);font-family:var(--mono);font-size:13px;padding:60px 0}
-.no-results.show{display:block}
-/* footer */
-footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--faint);font-size:13px}
-footer .wrap{display:grid;gap:16px}
-footer a{color:var(--saudi);text-decoration:none}
-footer a:hover{text-decoration:underline}
-.disclaimer{border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:8px;background:var(--panel);padding:12px 16px;color:var(--muted)}
-.credit{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-.credit b{color:var(--text)}
-@media (max-width:760px){
-  .sub-mini{display:none}
-  .stat{flex:1 1 44%;border-bottom:1px solid var(--line)}
-  .sub-names .en{font-size:14px}
+@media(max-width:560px){
+  .top{gap:8px 16px}
+  .top b{font-size:.9375rem}
+  .find{flex-basis:100%;max-width:none}
+  .sub td{grid-template-columns:7.25rem minmax(0,1fr)}
+  .foot .w{grid-template-columns:minmax(0,1fr)}
 }
 @media print{
-  .toolbar,.chev{display:none}
-  .sub-body{display:block}
-  body{background:#fff;color:#111}
+  .tools,.lnk{display:none}
+  .band{background:none;color:#000}
+  .band *{color:#000!important}
 }
 </style>
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow"><span class="dot"></span>SiteQ8 · Open Compliance Tooling · GCC</div>
-    <h1>NCA ECC Crosswalk <span class="thin">/ ECC-2:2024</span></h1>
-    <div class="ar-title">مصفوفة مواءمة الضوابط الأساسية للأمن السيبراني — الهيئة الوطنية للأمن السيبراني</div>
-    <p class="lede">Every subdomain of the Saudi <b>National Cybersecurity Authority</b> Essential Cybersecurity Controls (ECC-2:2024), mapped to <b>NIST CSF 2.0</b>, <b>NIST SP 800-53 Rev.5</b>, <b>CIS Controls v8.1</b>, <b>ISO/IEC 27001:2022</b> and <b>PCI DSS v4.0.1</b> — built for gap analysis, audit planning and multi-framework evidence reuse.</p>
-    <div class="statbar">
-      <div class="stat"><div class="n">4</div><div class="l">Main Domains</div></div>
-      <div class="stat"><div class="n">28</div><div class="l">Subdomains</div></div>
-      <div class="stat"><div class="n">108</div><div class="l">Main Controls</div></div>
-      <div class="stat"><div class="n">5</div><div class="l">Mapped Frameworks</div></div>
-      <div class="stat"><div class="n" id="refCount">—</div><div class="l">Mapped References</div></div>
+<header class="band"><div class="w">
+  <div class="top">
+    <img src="about/mark.svg" width="42" height="42" alt="">
+    <b>NCA ECC Crosswalk</b>
+    <a class="lnk sq-l" href="about/"><span data-l="ar" lang="ar">عن الجدول</span><span data-l="en" lang="en">About</span></a>
+    <button type="button" class="lnk sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+    <a class="lnk" href="https://github.com/SiteQ8/NCA-ECC-Crosswalk">GitHub</a>
+  </div>
+  <div class="intro">
+    <div>
+      <h1>The Saudi ECC beside five international frameworks</h1>
+      <p lang="ar" dir="rtl">مقابلة الضوابط الأساسية للأمن السيبراني بخمسة أطر ومعايير دولية</p>
     </div>
+    <p>Every subdomain of ECC-2:2024, the Essential Cybersecurity Controls of the Saudi National Cybersecurity Authority, with the references that cover the same ground elsewhere. Use it to find gaps, plan an audit or see which evidence can serve twice.</p>
   </div>
-</header>
+</div></header>
 
-<div class="toolbar">
-  <div class="wrap">
-    <label class="search" for="q">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search — try “MFA”, “2-8”, “AC-19”, “A.8.24”, “التشفير” …" autocomplete="off">
-    </label>
-    <div class="fw-toggles" id="fwToggles" role="group" aria-label="Framework columns"></div>
-    <button class="btn" id="expandAll">Expand all</button>
-    <button class="btn" id="csvBtn">CSV</button>
-    <button class="btn primary" id="jsonBtn">JSON</button>
+<div class="tools" id="tools"><div class="w">
+  <label class="find" for="q">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    <input id="q" type="search" placeholder="MFA, 2-8, AC-19, A.8.24, التشفير" aria-label="Search by a word or a reference" autocomplete="off">
+  </label>
+  <fieldset class="fw" id="fw" aria-label="Frameworks to show"></fieldset>
+  <div class="get" id="get">
+    <button type="button" class="btn" id="csvBtn">Download CSV</button>
+    <button type="button" class="btn" id="jsonBtn">JSON</button>
   </div>
-</div>
+</div></div>
 
-<main>
-  <div class="wrap" id="app"></div>
-  <div class="wrap"><div class="no-results" id="noResults">// no subdomains match this query</div></div>
-</main>
+<main id="main"><div class="w">
+  <table id="map"></table>
+  <p class="nothing" id="none" hidden>Nothing matches. Try a shorter word, or a reference such as AC-2 or 8.3.</p>
+</div></main>
 
-<footer>
-  <div class="wrap">
-    <div class="disclaimer" id="disclaimer"></div>
-    <div class="credit">
-      <span>Built by <b>Ali AlEnezi</b> · <a href="https://3li.info" rel="noopener">3li.info</a> · <a href="https://github.com/SiteQ8" rel="noopener">github.com/SiteQ8</a></span>
-      <span>Baseline: <a href="https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/" rel="noopener">nca.gov.sa — ECC-2:2024</a></span>
-      <span>MIT License</span>
-    </div>
-  </div>
-</footer>
+<footer class="foot"><div class="w">
+  <p>An independent mapping at the level of the subdomain, 28 of them, with <span id="refs"></span> references. It shows where frameworks deal with the same subject. It does not say that meeting one meets the other, so check the official texts before you rely on it. It is not a publication of the NCA, NIST, CIS, ISO or PCI SSC.</p>
+  <nav aria-label="Links">
+    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الجدول</span><span data-l="en" lang="en">About</span></a>
+    <a href="https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/" rel="noopener">The ECC on the NCA site</a>
+    <a href="data/mappings.json">The data file</a>
+  </nav>
+</div></footer>
 
 <script id="ecc-data" type="application/json">{
   "meta": {
@@ -647,126 +583,99 @@ footer a:hover{text-decoration:underline}
 </script>
 <script>
 const DATA = JSON.parse(document.getElementById('ecc-data').textContent);
-const FW = [
-  {key:'csf', label:'NIST CSF 2.0', color:'var(--csf)'},
-  {key:'sp80053', label:'SP 800-53 R5', color:'var(--sp)'},
-  {key:'cis', label:'CIS v8.1', color:'var(--cis)'},
-  {key:'iso', label:'ISO 27001:2022', color:'var(--iso)'},
-  {key:'pci', label:'PCI DSS v4', color:'var(--pci)'}
-];
-const state = { q:'', on:Object.fromEntries(FW.map(f=>[f.key,true])), allOpen:false };
+const SHORT = { csf: 'CSF 2.0', sp80053: 'SP 800-53', cis: 'CIS v8.1', iso: 'ISO 27001', pci: 'PCI DSS' };
+const FW = Object.keys(SHORT).map(key => ({ key, short: SHORT[key], label: DATA.meta.frameworks[key].name, url: DATA.meta.frameworks[key].url, on: true }));
+const el = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let q = '';
 
-document.getElementById('disclaimer').textContent = DATA.meta.disclaimer;
-document.getElementById('refCount').textContent =
-  DATA.domains.flatMap(d=>d.subdomains).reduce((n,s)=>n+FW.reduce((m,f)=>m+(s.map[f.key]||[]).length,0),0);
+const hl = s => {
+  const i = q ? s.toLowerCase().indexOf(q) : -1;
+  return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length));
+};
+const words = s => [s.id, s.name_en, s.name_ar, s.summary, ...FW.flatMap(f => s.map[f.key])].join(' ').toLowerCase();
+const cell = (s, f) => '<td data-fw="' + f.label + '">' + (s.map[f.key].length
+  ? '<div>' + s.map[f.key].map(r => '<span' + (r.length > 16 ? ' class="long"' : '') + '>' + hl(r) + '</span>').join(' ') + '</div>'
+  : '<i>no direct match</i>') + '</td>';
 
-/* framework toggles */
-const tgl = document.getElementById('fwToggles');
-FW.forEach(f=>{
-  const b=document.createElement('button');
-  b.className='fw-toggle on'; b.style.setProperty('--c',f.color);
-  b.setAttribute('aria-pressed','true');
-  b.innerHTML=`<span class="sw"></span>${f.label}`;
-  b.onclick=()=>{ state.on[f.key]=!state.on[f.key];
-    b.classList.toggle('on',state.on[f.key]);
-    b.setAttribute('aria-pressed',state.on[f.key]);
-    render(); };
-  tgl.appendChild(b);
+function render() {
+  const on = FW.filter(f => f.on);
+  let shown = 0;
+  let html = '<thead><tr><th scope="col">ECC-2:2024</th>' + on.map(f => '<th scope="col"><a href="' + f.url + '" rel="noopener">' + f.label + '</a></th>').join('') + '</tr></thead>';
+  DATA.domains.forEach(d => {
+    const subs = d.subdomains.filter(s => !q || words(s).includes(q));
+    if (!subs.length) return;
+    shown += subs.length;
+    html += '<tbody><tr class="dom"><th colspan="' + (on.length + 1) + '" scope="colgroup"><h2>' + d.id + '. ' + esc(d.name_en) +
+      ' <span lang="ar" dir="rtl">' + esc(d.name_ar) + '</span>' +
+      (q ? '<small>' + subs.length + ' of ' + d.subdomains.length + '</small>' : '') + '</h2></th></tr>' +
+      subs.map(s => '<tr class="sub" id="ecc-' + s.id + '"><th scope="row"><div><span class="id">' + hl(s.id) + '</span><div><b>' + hl(s.name_en) +
+        '</b><span class="ar" lang="ar" dir="rtl">' + hl(s.name_ar) + '</span><p>' + hl(s.summary) + '</p></div></div></th>' +
+        on.map(f => cell(s, f)).join('') + '</tr>').join('') + '</tbody>';
+  });
+  el('map').innerHTML = html;
+  el('map').hidden = !shown;
+  el('none').hidden = !!shown;
+}
+
+FW.forEach(f => {
+  const l = document.createElement('label');
+  l.innerHTML = '<input type="checkbox" checked> ' + f.short;
+  l.firstChild.addEventListener('change', e => { f.on = e.target.checked; render(); });
+  el('fw').appendChild(l);
+});
+el('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+el('refs').textContent = DATA.domains.flatMap(d => d.subdomains).reduce((n, s) => n + FW.reduce((m, f) => m + s.map[f.key].length, 0), 0);
+
+function save(name, type, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+el('jsonBtn').addEventListener('click', () => save('nca-ecc-crosswalk.json', 'application/json', JSON.stringify(DATA, null, 2)));
+el('csvBtn').addEventListener('click', () => {
+  const rows = [['ECC ID', 'Subdomain (EN)', 'Subdomain (AR)', 'Domain', ...FW.map(f => f.label)]];
+  DATA.domains.forEach(d => d.subdomains.forEach(s => rows.push([s.id, s.name_en, s.name_ar, d.name_en, ...FW.map(f => s.map[f.key].join('; '))])));
+  // the mark at the start lets a spreadsheet read the Arabic names
+  save('nca-ecc-crosswalk.csv', 'text/csv;charset=utf-8', '\uFEFF' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n'));
 });
 
-const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const hl = (s,q)=>{ if(!q) return esc(s);
-  const i=s.toLowerCase().indexOf(q.toLowerCase()); if(i<0) return esc(s);
-  return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length)); };
-
-function matches(sub,q){
-  if(!q) return true;
-  const hay=[sub.id,sub.name_en,sub.name_ar,sub.summary,
-    ...FW.flatMap(f=>sub.map[f.key]||[])].join(' ').toLowerCase();
-  return hay.includes(q.toLowerCase());
-}
-
-const app=document.getElementById('app');
-function render(){
-  const q=state.q.trim();
-  app.innerHTML='';
-  let shown=0;
-  DATA.domains.forEach(dom=>{
-    const subs=dom.subdomains.filter(s=>matches(s,q));
-    if(!subs.length) return;
-    shown+=subs.length;
-    const sec=document.createElement('section');
-    sec.className='domain';
-    sec.innerHTML=`<div class="dom-head">
-      <span class="dom-num">D${dom.id}</span>
-      <h2>${esc(dom.name_en)}</h2>
-      <span class="ar">${esc(dom.name_ar)}</span>
-      <span class="count">${subs.length}/${dom.subdomains.length} subdomains</span>
-    </div>`;
-    subs.forEach(sub=>{
-      const el=document.createElement('div');
-      el.className='sub'+((q||state.allOpen)?' open':'');
-      const minis=FW.map(f=>{
-        const n=(sub.map[f.key]||[]).length;
-        return `<span class="mini ${n?'':'zero'}" style="--c:${f.color}" title="${f.label}">${n}</span>`;
-      }).join('');
-      const cols=FW.map(f=>{
-        const refs=sub.map[f.key]||[];
-        const body=refs.length
-          ? `<div class="refs">${refs.map(r=>`<span class="ref">${hl(r,q)}</span>`).join('')}</div>`
-          : `<div class="none">— no direct mapping</div>`;
-        return `<div class="fw-col ${state.on[f.key]?'':'off'}" style="--c:${f.color}">
-          <h4><span class="sw"></span>${f.label}</h4>${body}</div>`;
-      }).join('');
-      el.innerHTML=`
-        <button class="sub-head" aria-expanded="${(q||state.allOpen)?'true':'false'}">
-          <span class="sub-id">${esc(sub.id)}</span>
-          <span class="sub-names">
-            <div class="en">${hl(sub.name_en,q)}</div>
-            <div class="ar">${hl(sub.name_ar,q)}</div>
-          </span>
-          <span class="sub-mini">${minis}</span>
-          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="sub-body"><div class="sub-body-inner"><div class="rail-pad">
-          <p class="summary">${hl(sub.summary,q)}</p>
-          <div class="map-grid">${cols}</div>
-        </div></div></div>`;
-      el.querySelector('.sub-head').onclick=e=>{
-        el.classList.toggle('open');
-        e.currentTarget.setAttribute('aria-expanded',el.classList.contains('open'));
-      };
-      sec.appendChild(el);
-    });
-    app.appendChild(sec);
-  });
-  document.getElementById('noResults').classList.toggle('show',shown===0);
-}
-
-document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;render();});
-document.getElementById('expandAll').onclick=function(){
-  state.allOpen=!state.allOpen;
-  this.textContent=state.allOpen?'Collapse all':'Expand all';
-  render();
-};
-
-/* exports */
-function download(name,mime,content){
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([content],{type:mime}));
-  a.download=name;a.click();URL.revokeObjectURL(a.href);
-}
-document.getElementById('jsonBtn').onclick=()=>download('nca-ecc-crosswalk.json','application/json',JSON.stringify(DATA,null,2));
-document.getElementById('csvBtn').onclick=()=>{
-  const rows=[['ECC ID','Subdomain (EN)','Subdomain (AR)','Domain',...FW.map(f=>f.label)]];
-  DATA.domains.forEach(d=>d.subdomains.forEach(s=>rows.push([
-    s.id,s.name_en,s.name_ar,d.name_en,...FW.map(f=>(s.map[f.key]||[]).join('; '))
-  ])));
-  const csv='\uFEFF'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
-  download('nca-ecc-crosswalk.csv','text/csv;charset=utf-8',csv);
-};
-
 render();
+if (location.hash) { const n = document.getElementById(location.hash.slice(1)); if (n) n.scrollIntoView({ block: 'center' }); }
 </script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذا الجدول عمل مستقل لعلي العنزي ولا يمثل الهيئة الوطنية للأمن السيبراني في السعودية ولا الجهات التي أصدرت الأطر الأخرى، واجتماع بندين في صف واحد يعني أن موضوعهما واحد ولا يعني أن الوفاء بأحدهما وفاء بالآخر، فارجع إلى النصوص الرسمية قبل أي قرار.</span><span data-l="en" lang="en" dir="ltr">This table is independent work by Ali AlEnezi. It represents neither the Saudi National Cybersecurity Authority nor the bodies behind the other frameworks. References in one row deal with the same subject, but meeting one does not mean meeting the other, so check the official texts before you decide anything.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+      <button type="button" class="sq-text" data-sq-lang><span data-l="ar" lang="ar" dir="rtl">English</span><span data-l="en" lang="en" dir="ltr">العربية</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at=".find" hidden><h2><span data-l="ar" lang="ar" dir="rtl">البحث</span><span data-l="en" lang="en" dir="ltr">Search</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب كلمة مثل MFA أو رقم بند من أي إطار، فتبقى الصفوف المطابقة وحدها.</span><span data-l="en" lang="en" dir="ltr">Type a word such as MFA, or a reference from any framework, and only the matching rows stay.</span></p></div>
+      <div class="sq-step" data-at="#fw" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الأطر المعروضة</span><span data-l="en" lang="en" dir="ltr">The frameworks shown</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أزل العلامة عن الإطار الذي لا تحتاجه فيختفي عموده.</span><span data-l="en" lang="en" dir="ltr">Clear a framework you do not need and its column goes.</span></p></div>
+      <div class="sq-step" data-at="#get" hidden><h2><span data-l="ar" lang="ar" dir="rtl">تنزيل الجدول</span><span data-l="en" lang="en" dir="ltr">Take the table with you</span></h2><p><span data-l="ar" lang="ar" dir="rtl">نزل الجدول كاملا بصيغة CSV لبرنامج الجداول أو بصيغة JSON لبرامجك.</span><span data-l="en" lang="en" dir="ltr">Download the whole table as CSV for a spreadsheet, or as JSON for your own programs.</span></p></div>
+      <div class="sq-step" data-at="#ecc-1-1" hidden><h2><span data-l="ar" lang="ar" dir="rtl">قراءة الصف</span><span data-l="en" lang="en" dir="ltr">Reading a row</span></h2><p><span data-l="ar" lang="ar" dir="rtl">في أول الصف مكون فرعي من الضوابط باسمه بالعربية والإنجليزية، وأمامه مراجعه في كل إطار.</span><span data-l="en" lang="en" dir="ltr">A row starts with a subdomain of the ECC in English and Arabic. Beside it are its references in each framework.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="nca-ecc-crosswalk-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>
