@@ -39,10 +39,10 @@ The table is read from the data inside `index.html`, and the same data is in [`d
   "name_ar": "التشفير",
   "map": {
     "csf": ["PR.DS-01", "PR.DS-02"],
-    "sp80053": ["SC-12", "SC-13", "SC-17", "SC-8(1)"],
+    "sp80053": ["SC-8(1)", "SC-12", "SC-13", "SC-17", "SC-28(1)"],
     "cis": ["3.6", "3.10", "3.11"],
     "iso": ["A.8.24"],
-    "pci": ["3.6", "3.7", "4.2"]
+    "pci": ["3.5", "3.6", "3.7", "4.2"]
   }
 }
 ```
@@ -53,7 +53,7 @@ On 30 October 2026 the NCA published its schedule of cybersecurity violations an
 
 ## Limits
 
-The mapping is made at the level of the subdomain, not the single control. References in one row deal with the same subject, and meeting one does not mean meeting the other. It is independent work and not a publication of the NCA, NIST, CIS, ISO or PCI SSC, so check the official texts before you rely on it.
+The mapping is made at the level of the subdomain, not the single control. References in one row deal with the same subject, and meeting one does not mean meeting the other. A PCI DSS number followed by "service providers" binds only them. In the ISO column "Clause" points to the body of the standard and "A." to its Annex A. It is independent work and not a publication of the NCA, NIST, CIS, ISO or PCI SSC, so check the official texts before you rely on it.
 
 Corrections are welcome as an issue. Name the row, the reference and the reason.
 
@@ -64,7 +64,7 @@ Corrections are welcome as an issue. Name the row, the reference and the reason.
 
 NCA ECC Crosswalk is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Clause numbers change whenever a standard is reissued. They are corrected here once, and the crosswalks in the book’s appendices are checked against the same file. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Clause numbers change whenever a standard is reissued, and the crosswalks in the book’s appendices are corrected from this same file. It adds:
 
 - The schedule of violations and penalties the NCA published in October 2026 (chapter 3, National Cybersecurity Governance)
 - The 28 subdomains of the Saudi ECC, each with its references in five frameworks (chapter 4, Laws, Regulations, and Standards)
@@ -87,7 +87,7 @@ The [About page](https://siteq8.github.io/NCA-ECC-Crosswalk/about/) shows where 
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-تتغير أرقام البنود كلما صدرت نسخة جديدة من معيار، فيصحح الرقم هنا مرة واحدة، ثم تراجع على الملف نفسه خرائط الأطر في آخر فصول الكتاب.
+تتغير أرقام البنود كلما صدرت نسخة جديدة من معيار، وخرائط الأطر في آخر فصول الكتاب تصحح من هذا الملف نفسه.
 
 - المكونات الفرعية الثمانية والعشرون في الضوابط السعودية ومراجع كل منها في خمسة أطر (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
 - جدول المخالفات والعقوبات الذي نشرته الهيئة في أكتوبر 2026 (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
