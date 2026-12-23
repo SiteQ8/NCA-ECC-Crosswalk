@@ -12,147 +12,157 @@
 <meta property="og:title" content="NCA ECC Crosswalk">
 <meta property="og:description" content="Every subdomain of the Saudi Essential Cybersecurity Controls with the matching references in five international frameworks.">
 <meta property="og:url" content="https://siteq8.github.io/NCA-ECC-Crosswalk/">
-<meta property="og:image" content="https://siteq8.github.io/NCA-ECC-Crosswalk/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/NCA-ECC-Crosswalk/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:Alexandria;font-weight:400;font-display:swap;src:url(about/fonts/alexandria-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Alexandria;font-weight:600;font-display:swap;src:url(about/fonts/alexandria-arabic-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Alexandria;font-weight:400;font-display:swap;src:url(about/fonts/alexandria-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
-@font-face{font-family:Alexandria;font-weight:600;font-display:swap;src:url(about/fonts/alexandria-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Sofia Sans Semi Condensed";font-weight:400;font-display:swap;src:url(about/fonts/sofia-sans-semi-condensed-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia Sans Semi Condensed";font-weight:600;font-display:swap;src:url(about/fonts/sofia-sans-semi-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia Sans Semi Condensed";font-weight:700;font-display:swap;src:url(about/fonts/sofia-sans-semi-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Noto Sans Arabic";font-weight:400;font-display:swap;src:url(about/fonts/noto-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Noto Sans Arabic";font-weight:600;font-display:swap;src:url(about/fonts/noto-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Noto Sans Arabic";font-weight:700;font-display:swap;src:url(about/fonts/noto-sans-arabic-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+/* One white table on a dark grey page. A framework that has no match for a row says so on a grey cell. */
 :root{
-  --paper:#f7f9f3; --band:#0b3d2e; --band-line:#2b5a4a; --band-soft:#c3d5cb; --lime:#b4ec80;
-  --ink:#13251d; --soft:#4b6056; --line:#d5ddd0; --edge:#a9b8ab; --rowhead:#e9efe3;
-  --link:#0c6a4a; --mark:#d8f5ba;
-  --font:Alexandria,system-ui,sans-serif;
-  --gap:clamp(18px,4vw,40px);
+  --ground:#1d2126; --line:#3c444c; --pale:#b1b9c1; --on:#f0f2f4;
+  --paper:#ffffff; --ink:#14181c; --soft:#505a64; --rule:#d3d9de; --fill:#edf0f2; --accent:#dcb665;
+  --font:"Sofia Sans Semi Condensed","Noto Sans Arabic",system-ui,sans-serif;
+  --gap:clamp(16px,4vw,40px);
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
-html{background:var(--paper);-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:400 1rem/1.6 var(--font);font-variant-numeric:tabular-nums}
+html{background:var(--ground);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--on);font:400 1.125rem/1.5 var(--font);font-variant-numeric:tabular-nums}
 h1,h2,p,dl,dd{margin:0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.28em}
-:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.28em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .w{width:min(1280px,100% - 2*var(--gap));margin-inline:auto}
 [lang="ar"]{line-height:1.8}
 
-.band{background:var(--band);color:#fff}
-.band :focus-visible{outline-color:var(--lime)}
-.top{display:flex;align-items:center;gap:8px 24px;min-height:76px;border-bottom:1px solid var(--band-line)}
-.top img{display:block;width:42px;height:42px;border-radius:9px;outline:1px solid var(--band-line)}
-.top b{flex:1;min-width:0;font-size:1.0625rem;font-weight:600;line-height:1.35}
-.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--band-soft);font-size:.9375rem;text-decoration:none;white-space:nowrap}
-.lnk:hover{color:#fff}
-.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 72px;align-items:end;padding-block:56px 60px}
-h1{font-size:clamp(2rem,1.3rem + 2.3vw,3.125rem);font-weight:600;line-height:1.18;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
-.intro [lang="ar"]{width:fit-content;margin-top:14px;font-size:1.25rem;color:var(--lime)}
-.intro>p{color:var(--band-soft);font-size:1.0625rem}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 26px;padding-block:20px 0}
+.top b{flex:1;min-width:0;font-weight:700;font-size:2.375rem;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--on);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;white-space:nowrap}
+.lnk:hover{text-decoration-thickness:2px}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 32px;padding-block:2px 18px;color:var(--pale)}
+h1{font-size:1.1875rem;font-weight:400;line-height:1.4;text-wrap:balance}
+.intro [lang="ar"]{font-size:1.0625rem}
 
-.tools{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--edge)}
-.tools .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:14px}
-.find{display:flex;align-items:center;gap:10px;flex:1 1 300px;max-width:460px;height:48px;padding-inline:14px;border:1px solid var(--edge);border-radius:6px;background:#fff}
-.find:focus-within{border-color:var(--link);outline:1px solid var(--link)}
+.tools{position:sticky;top:0;z-index:5;background:var(--ground);border-block:1px solid var(--line)}
+.tools .w{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding-block:12px}
+.find{display:flex;align-items:center;gap:10px;flex:1 1 320px;max-width:440px;height:48px;padding-inline:14px;background:var(--paper);color:var(--ink)}
+.find:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .find svg{flex:none;color:var(--soft)}
 .find input{flex:1;min-width:0;height:100%;border:0;background:none}
 .find input:focus{outline:none}
 .find input::placeholder{color:var(--soft);opacity:1}
-.fw{display:flex;flex-wrap:wrap;gap:0 22px;border:0;margin:0;padding:0}
-.fw label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.9375rem;white-space:nowrap;cursor:pointer}
-.fw input{width:18px;height:18px;margin:0;accent-color:var(--band)}
+.fw{display:flex;flex-wrap:wrap;gap:0 16px;border:0;margin:0;padding:0}
+.fw label{display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;cursor:pointer}
+.fw input{appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--on);background:none;cursor:pointer}
+.fw input:checked{background:var(--on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.500 9.500l3.700 3.700 7.300-8' fill='none' stroke='%2314181c' stroke-width='2.200'/%3E%3C/svg%3E") center/16px no-repeat}
 .get{display:flex;gap:10px;margin-inline-start:auto}
-.btn{height:44px;padding:0 16px;border:1px solid var(--band);border-radius:6px;background:none;color:var(--band);font-size:.9375rem;font-weight:600;white-space:nowrap}
-.btn:hover{background:var(--band);color:#fff}
+.btn{height:48px;padding:0 18px;border:1px solid var(--on);background:none;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--on);color:var(--ink)}
 
-main{padding-block:8px 72px}
-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.9375rem}
-thead th{position:sticky;top:77px;z-index:4;padding:14px 16px 12px 0;background:var(--paper);text-align:start;vertical-align:bottom;font-weight:600;font-size:.875rem;line-height:1.4}
-thead th:first-child{width:34%}
+main{padding-block:0 64px}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+thead th{position:sticky;top:74px;z-index:4;padding:16px 8px 12px 14px;background:var(--ground);text-align:start;vertical-align:bottom;font-weight:600;line-height:1.3}
+thead th:first-child{width:35%;padding-inline-start:20px}
 thead a{text-decoration:none}
+thead span{white-space:nowrap}
 thead a:hover{text-decoration:underline}
-.dom th{padding:32px 0 14px;text-align:start;border-bottom:2px solid var(--band)}
-.dom h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-size:1.375rem;line-height:1.4;font-weight:600}
-.dom [lang="ar"]{font-size:1.125rem;font-weight:400;color:var(--soft)}
-.dom small{margin-inline-start:auto;font-size:.875rem;font-weight:400;color:var(--soft)}
-.sub th,.sub td{padding:16px 16px 18px 0;vertical-align:top;text-align:start;border-bottom:1px solid var(--line)}
-.sub th{font-weight:400;padding-inline-end:32px}
-.sub th>div{display:grid;grid-template-columns:3.25rem minmax(0,1fr)}
+.dom th{padding:22px 20px 14px;text-align:start;background:var(--fill);color:var(--ink);border-block:1px solid var(--rule)}
+.dom h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;font-weight:700;font-size:1.4375rem;line-height:1.3}
+.dom [lang="ar"]{font-weight:600;font-size:1.125rem}
+.dom small{margin-inline-start:auto;color:var(--soft);font-weight:400;font-size:1.0625rem}
+.sub th,.sub td{padding:16px 8px 18px 14px;vertical-align:top;text-align:start;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--rule)}
+.sub td{border-inline-start:1px solid var(--rule);line-height:1.65;font-weight:600}
+.sub th{font-weight:400;padding-inline:20px 32px}
+.sub th>div{display:grid;grid-template-columns:3.4rem minmax(0,1fr)}
 .sub{scroll-margin-top:150px}
-.sub b{font-weight:600}
-.sub .id{font-weight:600;color:var(--link)}
-.sub .ar{display:block;width:fit-content;color:var(--soft)}
-.sub p{margin-top:6px;font-size:.875rem;color:var(--soft)}
-.sub td{line-height:1.75}
+.sub b{font-weight:700;font-size:1.1875rem;line-height:1.35}
+.sub .id{font-weight:700;font-size:1.1875rem;line-height:1.35;color:#80580d}
+.sub .ar{display:block;width:fit-content;font-size:1.0625rem}
+.sub p{margin-top:4px;color:var(--soft);line-height:1.45}
 .sub td span{display:inline-block;margin-inline-end:12px;white-space:nowrap}
-.sub td .long{white-space:normal}
-.sub td i{font-style:normal;color:var(--soft)}
-.sub:target th,.sub:target td{background:var(--rowhead)}
-mark{background:var(--mark);color:inherit;border-radius:2px}
-.nothing{padding:48px 0;color:var(--soft)}
+.sub td .long{white-space:normal;line-height:1.35;padding-block:.2em}
+.sub td:has(i){background:var(--fill);color:var(--soft);font-weight:400}
+.sub td:has(i) i{font-style:normal}
+.sub:target :is(th,td){background:#f7efdc}
+mark{background:#ead6a2;color:inherit}
+.nothing{padding:48px 0;font-size:1.25rem}
 
-.foot{background:var(--rowhead);border-top:1px solid var(--line);font-size:.9375rem;color:var(--soft)}
-.foot .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 72px;align-items:start;padding-block:36px 44px}
-.foot p{max-width:46em;text-wrap:pretty}
-.foot nav{display:grid;gap:4px;justify-items:start}
+.foot{border-top:1px solid var(--line);color:var(--pale)}
+.foot .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 72px;align-items:start;padding-block:30px 44px}
+.foot p{max-width:50em;text-wrap:pretty}
+.foot nav{display:grid;gap:6px;justify-items:start;color:var(--on)}
 
-@media screen and (max-width:1000px){
-  .intro{grid-template-columns:minmax(0,1fr);padding-block:40px 44px}
+/* here the search takes two lines, so it scrolls away and the names of the frameworks stay */
+@media screen and (max-width:1229px){
   .tools{position:static}
+  thead th{top:0;padding-inline-end:4px}
+  thead th:first-child{width:32%}
+}
+@media screen and (max-width:1000px){
   .get{margin-inline-start:0}
   table,tbody,tr,.dom th{display:block}
   thead{display:none}
-  .sub{padding-block:20px;border-bottom:1px solid var(--line)}
-  .sub th,.sub td{border:0;padding:0}
-  .sub th{display:block;padding:0 0 12px}
-  .sub td{display:grid;grid-template-columns:8.75rem minmax(0,1fr);gap:12px;padding-block:7px;border-top:1px solid var(--line)}
-  .sub td::before{content:attr(data-fw);font-size:.875rem;color:var(--soft)}
+  .sub{background:var(--paper);border-bottom:2px solid var(--ink)}
+  .sub th,.sub td{padding:0;border:0;background:none}
+  .sub th{display:block;padding:18px 16px 14px}
+  .sub td{display:grid;grid-template-columns:8.25rem minmax(0,1fr);gap:12px;padding:7px 16px;border-top:1px solid var(--rule)}
+  .sub td::before{content:attr(data-fw);font-weight:400;font-size:1.0625rem;color:var(--soft)}
+  .sub:target{background:#f7efdc}
 }
 @media screen and (max-width:560px){
-  .top{gap:8px 16px}
-  .top b{font-size:.9375rem}
+  .top{gap:0 20px;padding-top:14px}
+  .top b{flex-basis:100%;font-size:clamp(1.75rem,8.6vw,2.125rem)}
+  .intro{padding-block:2px 14px}
   .find{flex-basis:100%;max-width:none}
-  .sub td{grid-template-columns:7.25rem minmax(0,1fr)}
+  .dom th{padding:20px 16px 12px}
+  .sub td{grid-template-columns:7.75rem minmax(0,1fr)}
+  .sub th>div{grid-template-columns:3rem minmax(0,1fr)}
   .foot .w{grid-template-columns:minmax(0,1fr)}
 }
 @media print{
   @page{size:A4 landscape;margin:12mm}
+  html,body{background:#fff;color:#000}
   .tools,.lnk,.foot nav{display:none}
-  .band{background:none;color:#000}
-  .band *{color:#000!important}
   .w{width:100%}
-  .intro{padding-block:14px 0}
-  h1{font-size:1.75rem}
-  .intro [lang="ar"]{margin-top:6px;font-size:1rem}
-  .intro>p{font-size:.875rem}
-  table{font-size:.8125rem}
-  thead th{position:static}
+  .top{padding:0}
+  .top b{font-size:1.75rem}
+  .intro{padding-block:4px 0}
+  .intro,.foot{color:#000}
+  h1{font-size:1rem}
+  table{border-collapse:collapse;font-size:.8125rem}
+  thead th{position:static;background:none;border-bottom:1px solid #000}
   main{padding-block:0 12px}
-  .sub th,.sub td{padding-block:9px 11px}
+  .dom th{padding:16px 0 6px;background:none;border-top:0}
+  .dom h2{font-size:1.125rem}
+  .sub th,.sub td,.sub td:has(i){padding-block:9px 11px;background:none;color:#000}
+  .sub th{padding-inline-start:0}
   .sub p{margin-top:3px;font-size:.75rem;line-height:1.5}
-  .dom th{padding-top:20px}
+  .sub b,.sub .id{font-size:.9375rem;color:#000}
+  .sub .ar{font-size:.8125rem}
   .dom,.sub,.foot{break-inside:avoid}
   .dom{break-after:avoid}
+  .foot{border:0}
   .foot .w{padding-block:16px 0}
 }
 </style>
 <link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-<header class="band"><div class="w">
+<header><div class="w">
   <div class="top">
-    <img src="about/mark.svg" width="42" height="42" alt="">
     <b>NCA ECC Crosswalk</b>
-    <a class="lnk sq-l" href="about/"><span data-l="ar" lang="ar">عن الجدول</span><span data-l="en" lang="en">About</span></a>
+    <a class="lnk sq-l" href="about/"><span data-l="ar" lang="ar">كيف يعمل</span><span data-l="en" lang="en">How it works</span></a>
     <button type="button" class="lnk sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
     <a class="lnk" href="https://github.com/SiteQ8/NCA-ECC-Crosswalk">GitHub</a>
   </div>
   <div class="intro">
-    <div>
-      <h1>The Saudi ECC beside five international frameworks</h1>
-      <p lang="ar" dir="rtl">مقابلة الضوابط الأساسية للأمن السيبراني بخمسة أطر ومعايير دولية</p>
-    </div>
-    <p>Every subdomain of ECC-2:2024, the Essential Cybersecurity Controls of the Saudi National Cybersecurity Authority, with the references that cover the same ground elsewhere. Use it to find gaps, plan an audit or see which evidence can serve twice.</p>
+    <h1>The Saudi ECC beside five international frameworks</h1>
+    <p lang="ar" dir="rtl">الضوابط الأساسية السعودية وما يقابلها في خمسة معايير دولية</p>
   </div>
 </div></header>
 
@@ -176,7 +186,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 <footer class="foot"><div class="w">
   <p>An independent mapping at the level of the subdomain, 28 of them, with <span id="refs"></span> references. It shows where frameworks deal with the same subject. It does not say that meeting one meets the other, so check the official texts before you rely on it. PCI DSS numbers marked for service providers bind only them. It is not a publication of the NCA, NIST, CIS, ISO or PCI SSC.</p>
   <nav aria-label="Links">
-    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الجدول</span><span data-l="en" lang="en">About</span></a>
+    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">كيف يعمل</span><span data-l="en" lang="en">How it works</span></a>
     <a href="https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/" rel="noopener">The ECC on the NCA site</a>
     <a href="data/mappings.json">The data file</a>
   </nav>
@@ -616,7 +626,7 @@ const cell = (s, f) => '<td data-fw="' + f.head + '">' + (s.map[f.key].length
 function render() {
   const on = FW.filter(f => f.on);
   let shown = 0;
-  let html = '<thead><tr><th scope="col">ECC-2:2024</th>' + on.map(f => '<th scope="col"><a href="' + f.url + '" rel="noopener">' + f.head + '</a></th>').join('') + '</tr></thead>';
+  let html = '<thead><tr><th scope="col">ECC-2:2024</th>' + on.map(f => '<th scope="col"><a href="' + f.url + '" rel="noopener">' + f.head.replace('SP 800-53', '<span>SP 800-53</span>') + '</a></th>').join('') + '</tr></thead>';
   DATA.domains.forEach(d => {
     const subs = d.subdomains.filter(s => !q || words(s).includes(q));
     if (!subs.length) return;

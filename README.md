@@ -1,19 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
-    <img src="about/logo.svg" height="84" alt="NCA ECC Crosswalk">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="about/mark.svg" width="36" height="36" alt="" align="center"> NCA ECC Crosswalk
 
-# NCA ECC Crosswalk
+<!-- film -->
+![Ten seconds of the table: an ISO 27001 number is typed into the search, and the Saudi control it meets appears with its match in the other standards](about/flow.gif)
+
+Saudi Arabia’s ECC beside the matching clauses of five international standards.
+
+**[Open it](https://siteq8.github.io/NCA-ECC-Crosswalk/)** | [How it works](https://siteq8.github.io/NCA-ECC-Crosswalk/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
 A table that sets the Saudi Essential Cybersecurity Controls (ECC-2:2024), issued by the National Cybersecurity Authority, beside the matching references in five other frameworks. Each of the 28 subdomains has a row with its English and Arabic names, a one-sentence summary and its references.
-
-Open it at [siteq8.github.io/NCA-ECC-Crosswalk](https://siteq8.github.io/NCA-ECC-Crosswalk/).
-
-![The table with the first subdomains of the ECC](about/shot-en.webp)
 
 | From | To |
 | --- | --- |
@@ -26,7 +21,7 @@ Open it at [siteq8.github.io/NCA-ECC-Crosswalk](https://siteq8.github.io/NCA-ECC
 - Download the whole table as CSV, with Arabic names that open correctly in a spreadsheet, or as JSON.
 - Point to one row with its address, for example `#ecc-2-8`.
 
-The page is a single file with no libraries and no requests to other sites, so it also works from a local copy.
+The page uses no libraries and asks no other site for anything, so it also works from a local copy.
 
 ## The data
 
@@ -57,50 +52,46 @@ The mapping is made at the level of the subdomain, not the single control. Refer
 
 Corrections are welcome as an issue. Name the row, the reference and the reason.
 
+## بالعربية
+
+<div dir="rtl">
+
+<!-- film-ar -->
+الضوابط الأساسية السعودية وما يقابلها في خمسة معايير دولية.
+
+**[افتحها](https://siteq8.github.io/NCA-ECC-Crosswalk/)** | [شرحها](https://siteq8.github.io/NCA-ECC-Crosswalk/about/ar/)
+<!-- /film-ar -->
+
+لكل من المكونات الفرعية الثمانية والعشرين في الضوابط الأساسية السعودية (ECC-2:2024) صف فيه اسمه بالعربية والإنجليزية وملخصه بالإنجليزية ومراجعه في خمسة معايير، هي NIST CSF 2.0 وNIST SP 800-53 وضوابط CIS وISO/IEC 27001 وPCI DSS، والبحث يفهم الاسم العربي مثل «التشفير»، واجتماع بندين في صف واحد يعني أن موضوعهما واحد ولا يعني أن الوفاء بأحدهما وفاء بالآخر.
+
+</div>
+
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-NCA ECC Crosswalk is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The crosswalks at the back of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), are corrected from this table whenever a standard is reissued. Its rows on cryptography and on cloud hosting are used in the chapters on those two subjects.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Clause numbers change whenever a standard is reissued, and the crosswalks in the book’s appendices are corrected from this same file. It adds:
-
-- The schedule of violations and penalties the NCA published in October 2026 (chapter 3, National Cybersecurity Governance)
-- The 28 subdomains of the Saudi ECC, each with its references in five frameworks (chapter 4, Laws, Regulations, and Standards)
-- What the Saudi requirements for cryptography correspond to in NIST and PCI DSS (chapter 7, Cryptography and Trust Infrastructure)
-- What the cloud and hosting requirements correspond to in ISO/IEC 27001 and the CIS Controls (chapter 8, Network and Cloud Security, Residency and Sovereignty)
-
-The [About page](https://siteq8.github.io/NCA-ECC-Crosswalk/about/) shows where each of these lands in the book.
+NCA ECC Crosswalk is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## في كتابي
 
-<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-جدول يضع الضوابط الأساسية للأمن السيبراني في السعودية أمام ما يقابلها في خمسة أطر ومعايير دولية، لمن يحلل الفجوات أو يستعد لتدقيق.
+خرائط المعايير في آخر فصول كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) تصحح من هذا الجدول كلما صدرت نسخة جديدة من معيار، ومنه ما يقابل متطلبات التشفير السعودية في فصل التشفير ومتطلبات السحابة والاستضافة في فصل السحابة.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
-
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
-
-تتغير أرقام البنود كلما صدرت نسخة جديدة من معيار، وخرائط الأطر في آخر فصول الكتاب تصحح من هذا الملف نفسه.
-
-- المكونات الفرعية الثمانية والعشرون في الضوابط السعودية ومراجع كل منها في خمسة أطر (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- جدول المخالفات والعقوبات الذي نشرته الهيئة في أكتوبر 2026 (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- ما يقابل متطلبات التشفير وإدارة المفاتيح السعودية في NIST وPCI DSS (الفصل 5، التشفير)
-- ما يقابل متطلبات السحابة والاستضافة في ISO/IEC 27001 وضوابط CIS (الفصل 10، أمن الحوسبة السحابية)
-
-في [صفحة عن الأداة](https://siteq8.github.io/NCA-ECC-Crosswalk/about/ar/) موضع كل إضافة من فصول الكتاب.
+&rlm;NCA ECC Crosswalk من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
 </div>
 <!-- /about -->
 
-## License
+## Licence
 
-MIT
+MIT. See [LICENSE](LICENSE).
